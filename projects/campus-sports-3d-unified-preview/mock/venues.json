@@ -1,0 +1,160 @@
+{
+  "items": [
+    {
+      "id": "track",
+      "name": "东区田径场",
+      "category": "跑步",
+      "image": "images/track.svg",
+      "location": "校园东区 · 图书馆东侧",
+      "open": true,
+      "description": "四百米环形跑道围合一片开阔绿地。清晨适合轻松慢跑，傍晚可以和同学一起完成今天的运动计划。以下容量和时段均为本地预约演示。",
+      "facilities": ["400 米环形跑道", "夜间照明", "看台休息区", "饮水点"],
+      "rules": [
+        "按场地标识方向通行，避免突然变道。",
+        "请勿穿钉鞋进入未允许使用的区域。",
+        "不携带车辆、宠物和玻璃容器进入跑道。",
+        "如遇恶劣天气或维护，请遵从现场安排。"
+      ],
+      "slots": [
+        {
+          "id": "morning",
+          "label": "早间活力",
+          "start": "08:00",
+          "end": "09:00",
+          "capacity": 24
+        },
+        {
+          "id": "evening",
+          "label": "傍晚运动",
+          "start": "18:00",
+          "end": "19:00",
+          "capacity": 24
+        },
+        {
+          "id": "late",
+          "label": "晚间舒展",
+          "start": "19:00",
+          "end": "20:00",
+          "capacity": 24
+        }
+      ]
+    },
+    {
+      "id": "basketball-court",
+      "name": "西区篮球场",
+      "category": "篮球",
+      "image": "images/basketball.svg",
+      "location": "校园西区 · 体育馆南侧",
+      "open": true,
+      "description": "开放式篮球场拥有清晰的场线与夜间照明。约上球友练习传接球，也可以在课后打一场友好对抗。",
+      "facilities": ["标准篮球架", "防滑运动地面", "夜间照明", "场边休息座椅"],
+      "rules": [
+        "先热身再上场，避免危险对抗。",
+        "预约用于演示共享场地容量，不等同于包场。",
+        "爱护篮架，禁止攀爬和悬挂篮筐。",
+        "使用结束后带走垃圾，为下一组留下整洁球场。"
+      ],
+      "slots": [
+        {
+          "id": "morning",
+          "label": "早间活力",
+          "start": "08:00",
+          "end": "09:00",
+          "capacity": 12
+        },
+        {
+          "id": "evening",
+          "label": "傍晚运动",
+          "start": "18:00",
+          "end": "19:00",
+          "capacity": 12
+        },
+        {
+          "id": "late",
+          "label": "晚间舒展",
+          "start": "19:00",
+          "end": "20:00",
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "id": "badminton-hall",
+      "name": "综合体育馆 · 羽毛球馆",
+      "category": "羽毛球",
+      "image": "images/badminton.svg",
+      "location": "综合体育馆 · 二层东侧",
+      "open": true,
+      "description": "室内羽毛球场适合基础练习与搭档对打。柔和的场地配色，让目光专注于每一次接球与回合。",
+      "facilities": ["室内羽毛球场", "标准球网", "更衣区", "器材暂存架"],
+      "rules": [
+        "穿无痕室内运动鞋进入场地。",
+        "请自带球拍，运动前检查器材是否完好。",
+        "场内禁止饮食，饮水请在休息区进行。",
+        "结束后及时离场，不占用下一时段。"
+      ],
+      "slots": [
+        {
+          "id": "morning",
+          "label": "早间活力",
+          "start": "08:00",
+          "end": "09:00",
+          "capacity": 8
+        },
+        {
+          "id": "evening",
+          "label": "傍晚运动",
+          "start": "18:00",
+          "end": "19:00",
+          "capacity": 8
+        },
+        {
+          "id": "late",
+          "label": "晚间舒展",
+          "start": "19:00",
+          "end": "20:00",
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "fitness-center",
+      "name": "学生活动中心健身房",
+      "category": "健身",
+      "image": "images/gym.svg",
+      "location": "学生活动中心 · 一层西侧",
+      "open": true,
+      "description": "集基础力量器械、自由重量区与拉伸区于一体。选择适合自己的强度，从一次认真而从容的训练开始。",
+      "facilities": ["基础力量器械", "轻量哑铃区", "拉伸垫区", "储物柜"],
+      "rules": [
+        "先了解器械使用方式，必要时寻求现场协助。",
+        "请勿独自尝试极限重量，训练期间不干扰他人。",
+        "自备毛巾，器械使用后擦拭并归位。",
+        "身体不适时立即停止，注意个人运动安全。"
+      ],
+      "slots": [
+        {
+          "id": "morning",
+          "label": "早间活力",
+          "start": "08:00",
+          "end": "09:00",
+          "capacity": 10
+        },
+        {
+          "id": "evening",
+          "label": "傍晚运动",
+          "start": "18:00",
+          "end": "19:00",
+          "capacity": 10
+        },
+        {
+          "id": "late",
+          "label": "晚间舒展",
+          "start": "19:00",
+          "end": "20:00",
+          "capacity": 10
+        }
+      ]
+    }
+  ]
+}

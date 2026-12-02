@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- 李垚飞 · 24001010723 · 2026-12-01 整理 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f"><title>AI 助手 · 跃动校园</title>
+  <link rel="icon" href="images/track.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/liyaofei.css"><link rel="stylesheet" href="css/lyf-ai.css">
+  <script type="module" src="js/lyf-ai.js"></script>
+</head>
+<body class="lyf-ai-page" data-ai-page="chat">
+  <a class="lyf-ai-skip" href="#ai-main">跳到主要内容</a>
+  <header class="lyf-ai-bar"><div class="lyf-ai-wrap lyf-ai-bar-inner">
+    <a class="lyf-ai-brand" href="index.html"><span class="lyf-ai-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M31 12.5H14a7.5 7.5 0 1 0 0 15h3a8.5 8.5 0 0 0 8-11M30.5 17H14a3 3 0 0 0 0 6h3a4 4 0 0 0 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>跃动校园</a>
+    <nav aria-label="助手导航"><a href="index.html">回到首页</a><a href="ai-kb.html">知识库</a><a href="bookings.html">我的预约</a></nav>
+  </div></header>
+  <main id="ai-main" class="lyf-ai-wrap lyf-ai-main">
+    <div class="lyf-ai-heading"><div><div class="lyf-ai-overline"><span></span> 对话 / 课程演示</div><h1>AI 助手</h1><p>聊日常、问项目、看图片。要查自己的预约，可走独立的本机查询。</p></div><span class="lyf-ai-status" id="ai-status">正在连接本机服务…</span></div>
+    <p id="ai-gate" class="lyf-ai-gate" role="status" hidden></p>
+    <div class="lyf-ai-grid">
+      <aside class="lyf-ai-sidebar" aria-labelledby="ai-history-name">
+        <div class="lyf-ai-side-title"><h2 id="ai-history-name">会话</h2><button id="ai-new" type="button" class="lyf-ai-btn lyf-ai-small" disabled>＋ 新对话</button></div>
+        <p id="ai-history-empty" class="lyf-ai-muted">登录后可保存和回看对话。</p>
+        <ul id="ai-sessions" class="lyf-ai-session-list"></ul>
+        <div class="lyf-ai-session-actions" id="ai-session-actions" hidden><button id="ai-rename" class="lyf-ai-link" type="button">重命名</button><button id="ai-delete" class="lyf-ai-link" type="button">删除</button></div>
+        <p class="lyf-ai-side-note"><strong>对话与预约分开</strong><br>日常对话由模型生成，项目问题可参考知识库。我的预约只从本机查询，不发给模型，也不进入对话历史。</p>
+      </aside>
+      <section class="lyf-ai-conversation" aria-labelledby="ai-room-name">
+        <div class="lyf-ai-room-bar"><h2 id="ai-room-name">对话</h2><div class="lyf-ai-modes" role="group" aria-label="提问类型"><button type="button" data-ai-mode="chat" aria-pressed="true">AI 对话</button><button type="button" data-ai-mode="bookings" aria-pressed="false">查我的预约</button></div></div>
+        <div id="ai-feed" class="lyf-ai-feed" role="log" aria-label="对话消息">
+          <div id="ai-welcome" class="lyf-ai-welcome"><span class="lyf-ai-welcome-tag">从一个问题开始</span><h3>今天想聊什么？</h3><p>从下方的问题开始，或发送文字、截图，让助手一起看。</p><div class="lyf-ai-examples" id="ai-examples"></div></div>
+        </div>
+        <form id="ai-form" class="lyf-ai-form">
+          <label class="lyf-ai-label" for="ai-input">你的问题</label>
+          <textarea id="ai-input" placeholder="例如：帮我写一条校园运动会宣传文案。" rows="3" maxlength="1200" disabled></textarea>
+          <div id="ai-image-draft" class="lyf-ai-image-draft" hidden>
+            <img id="ai-image-preview" alt="待发送的图片预览"><div><strong id="ai-image-name"></strong><small>待发送 · 只有点击发送后才上传</small></div>
+            <button id="ai-image-remove" type="button" class="lyf-ai-link" aria-label="移除待发送图片">移除</button>
+          </div>
+          <div class="lyf-ai-form-actions"><div id="ai-image-tools" class="lyf-ai-image-tools">
+            <button id="ai-image-add" class="lyf-ai-btn lyf-ai-attach" type="button" aria-describedby="ai-privacy" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.35"/><path d="m3 14 4.5-4.5 3.5 3.5 2.5-2.5 4 4" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="13.5" cy="7" r="1" fill="currentColor"/></svg>图片</button>
+            <input id="ai-image-file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-label="选择一张 PNG 或 JPEG 图片" hidden>
+          </div><label for="ai-model" class="lyf-ai-model">模型 <select id="ai-model" disabled><option value="gpt-6-luna">gpt-6-luna</option><option value="gpt-6.1-terra">gpt-6.1-terra</option></select></label><span class="lyf-ai-local" id="ai-local" hidden>仅查询本机数据库</span><button id="ai-stop" type="button" class="lyf-ai-btn" hidden>停止等待</button><button id="ai-send" class="lyf-ai-btn lyf-ai-primary" type="submit" disabled>发送 <span aria-hidden="true">↑</span></button></div>
+          <p id="ai-vision-status" class="lyf-ai-guidance" aria-live="polite" hidden></p>
+          <p id="ai-privacy" class="lyf-ai-guidance">文字、图片和相关资料会交给 ValeClouds；同一会话的近期追问可能再次发送该图片。请勿提交密码、密钥或敏感资料。图片为 PNG / JPEG，每次 1 张、最多 4 MB。</p>
+          <p class="lyf-ai-feedback" id="ai-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <details id="ai-course" class="lyf-ai-course" hidden><summary>课堂取证 · 实际服务往返（公开样例）</summary><div class="lyf-ai-evidence" id="ai-course-data"><section><h2>实际发送给 ValeClouds</h2><pre id="ai-course-request"></pre></section><section><h2>ValeClouds 实际返回</h2><pre id="ai-course-response"></pre></section></div></details>
+  </main>
+  <footer class="lyf-ai-wrap lyf-ai-footer"><span>跃动校园 · 本机课程演示，非学校官方系统</span><a href="wy_prompt.md">提示词记录</a></footer>
+  <noscript>请启用 JavaScript 后使用助手。</noscript>
+</body>
+</html>

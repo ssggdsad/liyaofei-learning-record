@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 李垚飞 · 24001010723 · 2026-12-01 整理 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f"><title>项目知识库 · 跃动校园</title>
+  <link rel="icon" href="images/track.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/liyaofei.css"><link rel="stylesheet" href="css/lyf-ai.css">
+  <script type="module" src="js/lyf-ai.js"></script>
+</head>
+<body class="lyf-ai-page" data-ai-page="library">
+  <a class="lyf-ai-skip" href="#ai-main">跳到主要内容</a>
+  <header class="lyf-ai-bar"><div class="lyf-ai-wrap lyf-ai-bar-inner">
+    <a class="lyf-ai-brand" href="index.html"><span class="lyf-ai-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M31 12.5H14a7.5 7.5 0 1 0 0 15h3a8.5 8.5 0 0 0 8-11M30.5 17H14a3 3 0 0 0 0 6h3a4 4 0 0 0 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>跃动校园</a>
+    <nav aria-label="助手导航"><a href="index.html">回到首页</a><a href="ai.html">AI 助手</a><a href="bookings.html">我的预约</a></nav>
+  </div></header>
+  <main id="ai-main" class="lyf-ai-wrap lyf-ai-main">
+    <div class="lyf-ai-heading"><div><div class="lyf-ai-overline"><span></span> 助手资料</div><h1>项目知识库</h1><p>这里的文档为项目问答提供出处。文件在本机解析、切分并建立向量索引。</p></div><span id="ai-status" class="lyf-ai-status">正在连接本机服务…</span></div>
+    <p id="ai-gate" class="lyf-ai-gate" role="status" hidden></p>
+    <div class="lyf-ai-kb-grid">
+      <section class="lyf-ai-card" aria-labelledby="ai-docs-heading"><h2 id="ai-docs-heading">已入库资料</h2><p id="ai-docs-empty" class="lyf-ai-muted">登录后查看资料列表。</p><ul id="ai-docs" class="lyf-ai-doc-list"></ul></section>
+      <section class="lyf-ai-card lyf-ai-kb-upload" aria-labelledby="ai-upload-heading"><h2 id="ai-upload-heading">导入项目资料</h2><p>支持 UTF-8 TXT 或文本型 PDF（≤ 5 MB，PDF ≤ 40 页）。一般问答可能会把引用片段发给模型，请勿上传个人信息或密钥。</p>
+        <p id="ai-doc-access" class="lyf-ai-muted">上传和删除需要管理员权限。</p>
+        <form id="ai-upload-form" hidden><label class="lyf-ai-label" for="ai-file">选择资料</label><input type="file" name="file" id="ai-file" accept=".pdf,.txt,text/plain,application/pdf" required><button type="submit" class="lyf-ai-btn lyf-ai-primary" id="ai-upload">上传并索引</button><progress id="ai-progress" value="0" max="100" hidden aria-label="上传进度"></progress></form>
+        <p id="ai-feedback" class="lyf-ai-feedback" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="lyf-ai-wrap lyf-ai-footer"><span>跃动校园 · 本机课程演示，非学校官方系统</span><a href="wy_prompt.md">提示词记录</a></footer>
+</body>
+</html>

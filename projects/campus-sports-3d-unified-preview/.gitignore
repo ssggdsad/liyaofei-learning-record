@@ -1,0 +1,12 @@
+backend/target/
+.runtime/
+*.log
+.env
+.env.*
+!*.example
+
+node_modules/
+*.clixml
+
+__pycache__/
+*.pyc

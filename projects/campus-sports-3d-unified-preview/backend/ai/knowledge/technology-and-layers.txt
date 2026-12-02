@@ -1,0 +1,2 @@
+这个项目用了什么技术？这个项目是怎么构建的？前端、后端和数据库如何配合？
+前端用原生 HTML、CSS、JavaScript 和 Three.js。浏览器通过同源 HTTP 接口与后端交换 JSON。Spring Boot 提供用户、场馆、活动和预约接口，通过 MyBatis-Plus 读写 MySQL 8.0，用 JWT 校验身份，用 Redis 缓存场馆数据。Node.js 与 Express 提供 AI 项目助手页面和接口；项目问答先检索知识库，再调用 ValeClouds。私人预约由 Spring 按登录用户查询，本机展示，不交给模型。三维场馆是示意模型，不代表真实校区。

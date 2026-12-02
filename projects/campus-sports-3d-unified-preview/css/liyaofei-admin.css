@@ -1,0 +1,22 @@
+/* 李垚飞 · 24001010723 · 2026-12-01 · 管理仪表盘、分页。 */
+.liyaofei-overview { animation: liyaofei-chart-enter 210ms ease-out both; }
+.liyaofei-overview-head { align-items: flex-start; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.liyaofei-overview-head h2,.liyaofei-chart h3 { margin: 0 0 6px; }
+.liyaofei-stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 0 0 16px; }
+.liyaofei-stat { border: 1px solid var(--li-line); border-radius: 5px; padding: clamp(12px,2.5vw,22px); background: #111a25; }
+.liyaofei-stat dt { color: #a9b7ca; font-size: .88rem; }
+.liyaofei-stat dd { margin: 3px 0 0; font-size: clamp(1.55rem,4vw,2.65rem); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.liyaofei-chart { padding: clamp(14px,3vw,24px); }
+.liyaofei-chart ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.liyaofei-chart li { display: grid; align-items: center; grid-template-columns: 4em minmax(0,1fr) auto; gap: 12px; }
+.liyaofei-bar { appearance: none; width: 100%; height: .63rem; border: 0; border-radius: 3px; overflow: hidden; background: #263244; accent-color: #a8cce4; }
+.liyaofei-bar::-webkit-progress-bar { background: #263244; }
+.liyaofei-bar::-webkit-progress-value { background: #a8cce4; }
+.liyaofei-bar::-moz-progress-bar { background: #a8cce4; }
+.liyaofei-bar-cancelled::-webkit-progress-value { background: #8a9bb1; }
+.liyaofei-bar-cancelled::-moz-progress-bar { background: #8a9bb1; }
+.liyaofei-pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.liyaofei-pager [role=status] { text-align: center; }
+@keyframes liyaofei-chart-enter { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 599px) { .liyaofei-stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .liyaofei-overview { animation: none; } }

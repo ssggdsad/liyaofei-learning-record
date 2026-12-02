@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "id": "morning-run",
+      "title": "把清晨跑成好心情",
+      "category": "跑步",
+      "image": "images/running.svg",
+      "venueId": "track",
+      "location": "东区田径场 · 南门集合",
+      "dayOffset": 1,
+      "startTime": "06:30",
+      "endTime": "07:20",
+      "capacity": 40,
+      "enrolled": 23,
+      "status": "open",
+      "description": "从十分钟动态热身开始，沿跑道完成轻松的三公里。无需追求配速，和同学一起迎接校园的第一束阳光。",
+      "rules": [
+        "提前十分钟在南门集合，穿着适合跑步的运动鞋。",
+        "按自己的节奏参与，不逆向奔跑，不占用冲刺跑道。",
+        "如遇降雨或场地临时维护，以现场安排为准。"
+      ]
+    },
+    {
+      "id": "sunset-basketball",
+      "title": "日落三对三，球场见",
+      "category": "篮球",
+      "image": "images/basketball.svg",
+      "venueId": "basketball-court",
+      "location": "西区篮球场 · 2 号场",
+      "dayOffset": 1,
+      "startTime": "18:00",
+      "endTime": "19:30",
+      "capacity": 16,
+      "enrolled": 10,
+      "status": "open",
+      "description": "下课后的球场留给热爱。现场分组、轮换上场，用传球认识新朋友；初学者也能找到自己的位置。",
+      "rules": [
+        "自带饮水，开始前完成热身，摘下手表和饰品。",
+        "友好对抗，禁止危险动作，尊重现场分组与轮换。",
+        "请提前到场签到，结束后共同整理球场。"
+      ]
+    },
+    {
+      "id": "shuttle-buddies",
+      "title": "羽你搭档 · 双打交流",
+      "category": "羽毛球",
+      "image": "images/badminton.svg",
+      "venueId": "badminton-hall",
+      "location": "综合体育馆 · 羽毛球馆 1–2 号场",
+      "dayOffset": 2,
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "capacity": 12,
+      "enrolled": 12,
+      "status": "open",
+      "description": "从接发球到两人轮转，在轻松的双打交流中找到默契。本场名额已满，可浏览其他开放活动。",
+      "rules": [
+        "请穿无痕室内运动鞋，自备球拍。",
+        "轮换上场，听从现场协调，不跨越相邻场地。",
+        "场内不饮食，结束后将球筒和杂物带走。"
+      ]
+    },
+    {
+      "id": "strength-basics",
+      "title": "第一堂力量入门课",
+      "category": "健身",
+      "image": "images/gym.svg",
+      "venueId": "fitness-center",
+      "location": "学生活动中心 · 一层健身房",
+      "dayOffset": 3,
+      "startTime": "19:00",
+      "endTime": "20:00",
+      "capacity": 16,
+      "enrolled": 7,
+      "status": "open",
+      "description": "认识基础器械，练习徒手深蹲与轻重量动作。由校园运动社团组织交流，不做极限重量挑战。",
+      "rules": [
+        "穿着便于活动的服装，自备毛巾和饮水。",
+        "初次使用器械先了解操作方式，不独自挑战大重量。",
+        "身体不适时立即停止活动，使用后归位并擦拭器械。"
+      ]
+    },
+    {
+      "id": "easy-five-k",
+      "title": "慢一点，也能到五公里",
+      "category": "跑步",
+      "image": "images/running.svg",
+      "venueId": "track",
+      "location": "东区田径场 · 看台入口",
+      "dayOffset": 4,
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "capacity": 30,
+      "enrolled": 14,
+      "status": "open",
+      "description": "面向想尝试五公里的同学，采用慢跑与步行交替的方式。完成距离不是硬性要求，享受移动的过程就很好。",
+      "rules": [
+        "根据自身状态选择跑走比例，不攀比配速。",
+        "遵守场地通行方向，超越前先观察并提示。",
+        "自备饮水，活动后留出时间进行放松。"
+      ]
+    },
+    {
+      "id": "yesterday-relay",
+      "title": "校园接力 · 默契练习",
+      "category": "跑步",
+      "image": "images/track.svg",
+      "venueId": "track",
+      "location": "东区田径场 · 直道交接区",
+      "dayOffset": -1,
+      "startTime": "16:30",
+      "endTime": "17:30",
+      "capacity": 24,
+      "enrolled": 18,
+      "status": "open",
+      "description": "已经结束的演示活动：以四人小队练习接力交接，认识跑道规则。此条保留用于展示活动截止状态。",
+      "rules": [
+        "在划定区域内交接，不突然横穿跑道。",
+        "按现场分组进行，交接前观察相邻队伍。",
+        "本活动已结束，不能再报名。"
+      ]
+    },
+    {
+      "id": "basketball-skills",
+      "title": "投篮手感实验室",
+      "category": "篮球",
+      "image": "images/basketball.svg",
+      "venueId": "basketball-court",
+      "location": "西区篮球场 · 1 号场",
+      "dayOffset": 2,
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "capacity": 20,
+      "enrolled": 9,
+      "status": "closed",
+      "description": "原定进行定点投篮和运球练习，因场地维护暂时关闭报名。当前为本地演示数据，不代表真实校方通知。",
+      "rules": [
+        "当前活动已关闭，不接受新报名。",
+        "已有报名仅作演示保留，不自动删除。",
+        "恢复开放后仍需确认剩余名额和活动时间。"
+      ]
+    },
+    {
+      "id": "weekend-badminton",
+      "title": "周末轻羽 · 新手友好场",
+      "category": "羽毛球",
+      "image": "images/badminton.svg",
+      "venueId": "badminton-hall",
+      "location": "综合体育馆 · 羽毛球馆 3 号场",
+      "dayOffset": 5,
+      "startTime": "08:00",
+      "endTime": "09:00",
+      "capacity": 16,
+      "enrolled": 6,
+      "status": "open",
+      "description": "从握拍和高远球开始，安排基础练习与友好对打。一个人来也没关系，现场为你寻找搭档。",
+      "rules": [
+        "提前十分钟签到，自备球拍和室内运动鞋。",
+        "练习挥拍时注意身后和身旁，保持安全距离。",
+        "爱护球网与场地，使用后清理个人物品。"
+      ]
+    }
+  ]
+}

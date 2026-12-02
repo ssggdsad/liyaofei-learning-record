@@ -1,0 +1,53 @@
+# 李垚飞 · 24001010723 · 2026-12-01 整理
+spring:
+  application.name: campus-motion
+  datasource:
+    url: ${MOTION_DB_URL:jdbc:mysql://127.0.0.1:3317/campus_motion?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&sslMode=DISABLED&allowPublicKeyRetrieval=true}
+    username: ${MOTION_DB_USER:motion_app}
+    password: ${MOTION_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 5000
+  sql.init:
+    mode: always
+    encoding: UTF-8
+    schema-locations:
+      - classpath:db/schema.sql
+      - classpath:db/liyaofei-20261201-activity-archive.sql
+      - classpath:db/liyaofei-20261201-user-contact.sql
+  data.redis:
+    host: ${MOTION_REDIS_HOST:127.0.0.1}
+    port: ${MOTION_REDIS_PORT:6387}
+    password: ${MOTION_REDIS_PASSWORD:}
+    timeout: 650ms
+    connect-timeout: 650ms
+  servlet.multipart:
+    max-file-size: 4MB
+    max-request-size: 5MB
+  mvc:
+    problemdetails.enabled: false
+  web.resources:
+    cache.cachecontrol.no-store: true
+server:
+  address: 127.0.0.1
+  port: ${MOTION_PORT:8786}
+  error:
+    include-message: never
+    include-stacktrace: never
+springdoc:
+  swagger-ui:
+    validator-url: none
+    persist-authorization: false
+    tags-sorter: alpha
+  api-docs.enabled: true
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    local-cache-scope: STATEMENT
+  global-config.banner: false
+motion:
+  jwt-secret: ${MOTION_JWT_SECRET}
+  admin-password: ${MOTION_ADMIN_PASSWORD:}
+  media-dir: ${MOTION_MEDIA_DIR:./.runtime/media}
+logging:
+  pattern.console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{25} - %msg%n"

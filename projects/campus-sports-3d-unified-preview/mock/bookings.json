@@ -1,0 +1,17 @@
+{
+  "records": [],
+  "slotOccupancy": [
+    {
+      "venueId": "track",
+      "dayOffset": 1,
+      "slotId": "evening",
+      "reserved": 24
+    },
+    {
+      "venueId": "badminton-hall",
+      "dayOffset": 1,
+      "slotId": "morning",
+      "reserved": 3
+    }
+  ]
+}

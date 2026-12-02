@@ -1,0 +1,10 @@
+{
+  "name": "campus-sports-3d-unified-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/atlas.test.js tests/space-orbit.test.js",
+    "test:browser": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Local.ps1 -Browser",
+    "test:swagger": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Local.ps1"
+  }
+}
