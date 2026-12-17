@@ -1,0 +1,103 @@
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-07 | 大模型：Codex */
+.liyaofei_portal_bar {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+.liyaofei_portal {
+  max-width: 1180px;
+  padding-block: clamp(20px, 4vw, 40px);
+}
+
+.liyaofei_portal_hero {
+  display: grid;
+  align-content: end;
+  min-height: 174px;
+  margin-block-end: 24px;
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid var(--liyaofei_line-strong);
+  border-radius: var(--liyaofei_radius);
+  background: linear-gradient(90deg, var(--liyaofei_bg-elev) 26%, rgba(18, 16, 14, .40)),
+    url("../images/liyaofei_campus.webp") right 45% / cover no-repeat;
+}
+
+.liyaofei_portal_hero h1 {
+  margin: 0;
+  color: var(--liyaofei_ink);
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1.15;
+}
+
+.liyaofei_portal_hero p {
+  margin: 10px 0 0;
+  color: var(--liyaofei_accent-bright);
+}
+
+.liyaofei_portal_groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.liyaofei_portal_group {
+  padding: 16px 18px 10px;
+  border: 1px solid var(--liyaofei_line);
+  border-radius: var(--liyaofei_radius);
+  background: var(--liyaofei_bg-elev);
+}
+
+.liyaofei_portal_group h2 {
+  margin: 0 0 8px;
+  color: var(--liyaofei_accent-bright);
+  font-size: 17px;
+}
+
+.liyaofei_portal_group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liyaofei_portal_group li + li {
+  border-top: 1px solid var(--liyaofei_line);
+}
+
+.liyaofei_portal_group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-inline: 3px;
+  color: var(--liyaofei_ink);
+  text-decoration: none;
+}
+
+.liyaofei_portal_group a::after {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border: solid var(--liyaofei_accent);
+  border-width: 1px 1px 0 0;
+  rotate: 45deg;
+  margin-inline-end: 4px;
+}
+
+.liyaofei_portal_group a:hover,
+.liyaofei_portal_group a:focus-visible {
+  color: var(--liyaofei_accent-bright);
+  background: var(--liyaofei_line);
+}
+
+@media (max-width: 860px) {
+  .liyaofei_portal_groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .liyaofei_portal_groups { grid-template-columns: 1fr; }
+  .liyaofei_portal_hero {
+    background-image: linear-gradient(90deg, var(--liyaofei_bg-elev) 20%, rgba(18, 16, 14, .76)),
+      url("../images/liyaofei_campus.webp");
+  }
+}

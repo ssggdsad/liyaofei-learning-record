@@ -1,0 +1,344 @@
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex */
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-14 | 大模型：Codex */
+/* 李垚飞 · 24001010723 · 2026-12-05 重构 · 场内 3D 黑金曜石导览、自由调光与流光拼场卡 */
+.liyaofei_arena_body { color: var(--liyaofei_ink); background-color: transparent; min-height: 100vh; }
+.liyaofei_arena_body [hidden] { display: none !important; }
+.liyaofei_arena_body :is(button, select, input, a):focus-visible,
+.liyaofei_arena_stage canvas:focus-visible { outline: 2px solid var(--liyaofei_accent-bright); outline-offset: 2px; }
+.liyaofei_arena_main, .liyaofei_arena_nav > div, .liyaofei_arena_footer { width: min(1260px, calc(100% - 48px)); margin-inline: auto; }
+.liyaofei_arena_nav {
+  border-bottom: 1px solid var(--liyaofei_line);
+  background: rgba(11, 10, 8, 0.94);
+  backdrop-filter: none;
+  position: sticky; top: 0; z-index: 30;
+}
+.liyaofei_arena_nav > div, .liyaofei_arena_head, .liyaofei_arena_tools, .liyaofei_arena_walkbar, .liyaofei_arena_booking_head, .liyaofei_arena_game_head, .liyaofei_arena_footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.liyaofei_arena_nav > div { min-height: 64px; }
+.liyaofei_arena_brand { font-size: 16px; font-weight: 650; letter-spacing: .14em; color: var(--liyaofei_ink); text-decoration: none; }
+.liyaofei_arena_nav nav, .liyaofei_arena_links, .liyaofei_arena_actions, .liyaofei_arena_tabs, .liyaofei_arena_walkbar > div, .liyaofei_arena_inputs {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.liyaofei_arena_nav a, .liyaofei_arena_links a, [data-results] a { padding-block: 8px; }
+.liyaofei_arena_nav nav { gap: 22px; color: var(--liyaofei_muted); font-size: 14px; }
+.liyaofei_arena_nav nav a { color: var(--liyaofei_muted); text-decoration: none; transition: color var(--liyaofei_ease); }
+.liyaofei_arena_nav nav a:hover { color: var(--liyaofei_accent-bright); }
+.liyaofei_arena_head { margin: 26px 0 20px; }
+.liyaofei_arena_body h1, .liyaofei_arena_body h2, .liyaofei_arena_body p { margin: 0; }
+.liyaofei_arena_body h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 650; line-height: 1.18; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.liyaofei_arena_body h2 { font-size: 18px; font-weight: 600; line-height: 1.4; }
+.liyaofei_arena_body p:not(.liyaofei_arena_kicker), .liyaofei_arena_body [data-camera-help], .liyaofei_arena_body [data-model-label] { font-size: 13px; color: var(--liyaofei_muted); line-height: 1.65; }
+.liyaofei_arena_kicker { font-size: 11px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--liyaofei_accent); padding-bottom: 4px; }
+.liyaofei_arena_body label { display: grid; gap: 5px; font-size: 12px; color: var(--liyaofei_muted); }
+.liyaofei_arena_body :is(button, select, input[type=date]) {
+  border: 1px solid rgba(224, 198, 150, 0.20); border-radius: 10px;
+  background: rgba(16, 14, 12, 0.88); color: var(--liyaofei_ink);
+  padding: 8px 12px; min-height: 38px; line-height: 1.3; font-size: 13px;
+  transition: border-color var(--liyaofei_ease), background var(--liyaofei_ease), color var(--liyaofei_ease);
+}
+.liyaofei_arena_body button[aria-pressed=true] {
+  background: rgba(216, 181, 116, 0.16); border-color: var(--liyaofei_accent); color: var(--liyaofei_accent-bright);
+}
+.liyaofei_arena_body button:hover:enabled { border-color: var(--liyaofei_line-strong); color: var(--liyaofei_accent-bright); }
+.liyaofei_arena_body .liyaofei_arena_primary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px;
+  background: linear-gradient(135deg, var(--liyaofei_accent-bright), var(--liyaofei_accent));
+  color: var(--liyaofei_accent-ink); border: 1px solid rgba(240, 214, 164, 0.45);
+  border-radius: 10px; font-weight: 700; text-decoration: none;
+}
+.liyaofei_arena_body .liyaofei_arena_primary:hover { filter: brightness(1.06); color: var(--liyaofei_accent-ink); }
+
+/* 场内 3D 灯光控制条 */
+.liyaofei_arena_lighting { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.liyaofei_arena_atmo {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+  border-radius: 999px; border: 1px solid var(--liyaofei_line-strong); background: rgba(14, 12, 10, 0.92);
+}
+.liyaofei_arena_atmo button { min-height: 28px !important; padding: 0 11px !important; border: 0 !important; border-radius: 999px !important; background: transparent !important; font-size: 12px !important; color: var(--liyaofei_muted); cursor: pointer; }
+.liyaofei_arena_atmo button[aria-pressed="true"] { background: linear-gradient(135deg, var(--liyaofei_accent-bright), var(--liyaofei_accent)) !important; color: var(--liyaofei_accent-ink) !important; font-weight: 700; }
+.liyaofei_arena_lighting .liyaofei_light_switch {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--liyaofei_line-strong); background: rgba(14, 12, 10, 0.92); font-size: 12px; cursor: pointer;
+}
+.liyaofei_arena_lighting .liyaofei_light_dimmer {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px;
+  border-radius: 999px; border: 1px solid var(--liyaofei_line); background: rgba(14, 12, 10, 0.92);
+  font-size: 11px; color: var(--liyaofei_muted); font-variant-numeric: tabular-nums;
+}
+.liyaofei_arena_lighting .liyaofei_light_dimmer input[type="range"] {
+  appearance: none; -webkit-appearance: none; width: 78px; height: 4px; min-height: 4px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(90deg, var(--liyaofei_accent) 0% var(--liyaofei_pct, 55%), rgba(255, 255, 255, 0.14) var(--liyaofei_pct, 55%) 100%);
+}
+.liyaofei_arena_lighting .liyaofei_light_dimmer input[type="range"]::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--liyaofei_accent-bright); border: 2px solid #16110a;
+}
+.liyaofei_arena_lighting .liyaofei_light_dimmer output { min-width: 30px; text-align: right; color: var(--liyaofei_ink); font-weight: 600; }
+
+.liyaofei_arena_layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(330px, 0.46fr); align-items: start; gap: 22px; }
+.liyaofei_arena_viewer, .liyaofei_arena_booking { min-width: 0; }
+.liyaofei_arena_viewer {
+  border: 1px solid var(--liyaofei_line); border-radius: 16px; background: var(--liyaofei_card);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.09), var(--liyaofei_shadow); overflow: hidden;
+}
+.liyaofei_arena_tools, .liyaofei_arena_walkbar { padding: 10px 14px; flex-wrap: wrap; border-bottom: 1px solid var(--liyaofei_line); }
+.liyaofei_arena_walkbar { border-bottom: 0; border-top: 1px solid var(--liyaofei_line); }
+.liyaofei_arena_tabs button, .liyaofei_arena_walkbar button { min-height: 34px; padding: 5px 11px; }
+.liyaofei_arena_walkbar button { min-width: 38px; }
+.liyaofei_arena_stage { position: relative; width: 100%; height: clamp(280px, 37vw, 480px); background: #0d0b09; isolation: isolate; overflow: hidden; }
+.liyaofei_arena_stage canvas, .liyaofei_arena_markers { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.liyaofei_arena_stage canvas { touch-action: pan-y pinch-zoom; cursor: grab; }
+.liyaofei_arena_stage canvas:active { cursor: grabbing; }
+.liyaofei_arena_markers { pointer-events: none; }
+.liyaofei_arena_markers button {
+  position: absolute; transform: translate(-50%, -90%); min-width: 30px; min-height: 30px; padding: 4px 8px;
+  font-size: 12px; line-height: 1.1; pointer-events: auto; touch-action: manipulation;
+  background: rgba(16, 14, 12, 0.92); color: var(--liyaofei_ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+.liyaofei_arena_markers button[data-area] { border: 2px solid var(--liyaofei_pin); border-radius: 50%; font-weight: 700; }
+.liyaofei_arena_markers button[aria-pressed=true] { outline: 2px solid var(--liyaofei_accent-bright); outline-offset: 2px; }
+.liyaofei_arena_fallback {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: 20px; text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, rgba(216, 181, 116, 0.10), transparent 65%), #110f0d;
+}
+.liyaofei_arena_body [data-renderer=three] .liyaofei_arena_fallback { display: none; }
+.liyaofei_arena_fallback strong { font-size: 20px; }
+.liyaofei_arena_hud {
+  position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 14px;
+  border: 1px solid var(--liyaofei_line-strong); padding: 8px 14px; background: rgba(14, 12, 10, 0.92);
+  border-radius: 10px; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.liyaofei_arena_hud strong { color: var(--liyaofei_accent-bright); }
+.liyaofei_arena_notice { padding: 8px 16px 12px; }
+.liyaofei_arena_game, .liyaofei_arena_facilities { padding: 18px 16px; border-top: 1px solid var(--liyaofei_line); display: grid; gap: 10px; }
+.liyaofei_arena_game [data-live-game], .liyaofei_arena_game [data-results] { display: grid; gap: 11px; }
+.liyaofei_arena_body .liyaofei_arena_optin { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.liyaofei_arena_optin input { width: 18px; height: 18px; accent-color: var(--liyaofei_accent); }
+.liyaofei_arena_inputs button { min-width: 85px; min-height: 46px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.liyaofei_arena_meter { height: 14px; background: linear-gradient(to right, #3a342e 0% var(--liyaofei_band-low), #7ec4a8 var(--liyaofei_band-low) var(--liyaofei_band-high), #4b433b var(--liyaofei_band-high)); border-radius: 6px; position: relative; margin: 2px 5px; }
+.liyaofei_arena_meter i { position: absolute; top: -3px; bottom: -3px; width: 4px; background: var(--liyaofei_accent-bright); transform: translateX(-50%); border: 1px solid #16110a; }
+.liyaofei_arena_body .liyaofei_arena_result, .liyaofei_arena_cue { color: var(--liyaofei_accent-bright); font-size: 18px; font-weight: 650; }
+
+.liyaofei_arena_booking {
+  border: 1px solid var(--liyaofei_line); border-radius: 16px; background: var(--liyaofei_card);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.09), var(--liyaofei_shadow);
+  padding: 20px; display: grid; gap: 14px;
+}
+.liyaofei_arena_filters { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 10px; }
+.liyaofei_arena_filters :is(input, select), .liyaofei_arena_body label { min-width: 0; }
+.liyaofei_arena_filters :is(input, select) { width: 100%; }
+.liyaofei_arena_areas { display: grid; gap: 8px; }
+.liyaofei_arena_areas button { display: grid; grid-template-columns: 8px 1fr auto; gap: 10px; align-items: center; text-align: left; overflow-wrap: anywhere; }
+.liyaofei_arena_areas button::before { content: ''; height: 8px; width: 8px; border-radius: 50%; background: var(--liyaofei_pin, #8c8276); }
+.liyaofei_arena_areas button small { color: var(--liyaofei_muted); }
+.liyaofei_arena_detail { display: grid; gap: 4px; border-top: 1px solid var(--liyaofei_line); padding-top: 14px; overflow-wrap: anywhere; }
+.liyaofei_arena_detail:empty { display: none; }
+.liyaofei_arena_links { justify-content: space-between; }
+.liyaofei_arena_body :is(.liyaofei_arena_links, [data-results]) a { color: var(--liyaofei_accent-bright); text-decoration: none; border-bottom: 1px solid rgba(216, 181, 116, 0.34); }
+.liyaofei_arena_footer { padding: 26px 0; color: var(--liyaofei_muted); font-size: 12px; }
+
+/* 3D 选位同屏「缺人拼场 / 球搭子」黑金流光提示卡 */
+.liyaofei_partner-card {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 12px; padding: 14px 16px; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--liyaofei_line-strong);
+  background: linear-gradient(135deg, rgba(216, 181, 116, 0.16), rgba(18, 15, 13, 0.90) 64%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.14);
+}
+.liyaofei_partner-glow {
+  position: absolute; inset: -60% -10% auto -10%; height: 160%;
+  background: radial-gradient(ellipse at 20% 0%, rgba(232, 198, 134, 0.24), transparent 62%);
+  pointer-events: none; animation: liyaofei_partner_sweep 4.6s ease-in-out infinite;
+}
+.liyaofei_partner-card > :not(.liyaofei_partner-glow) { position: relative; z-index: 1; }
+.liyaofei_partner-card strong { display: block; font-size: 14px; color: var(--liyaofei_accent-bright); }
+.liyaofei_partner-card p { margin: 4px 0 0; font-size: 12px; color: #cbc0b0; font-variant-numeric: tabular-nums; }
+.liyaofei_partner-card .liyaofei_button {
+  display: inline-flex; align-items: center; justify-content: center; padding: 8px 15px; border-radius: 10px;
+  min-height: 38px; white-space: nowrap;
+  border: 1px solid var(--liyaofei_line-strong); background: rgba(216, 181, 116, 0.14);
+  color: var(--liyaofei_accent-bright); font-size: 13px; font-weight: 650; text-decoration: none;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.liyaofei_partner-card .liyaofei_button:hover { border-color: var(--liyaofei_accent-bright); background: rgba(216, 181, 116, 0.24); color: #fffaf0; }
+@keyframes liyaofei_partner_sweep { 0%, 100% { transform: translateX(-6%); opacity: .55; } 50% { transform: translateX(6%); opacity: 1; } }
+
+/* 首页区域下拉与实时状态条共享规则 */
+.liyaofei_atlas .liyaofei_home_area { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--liyaofei_muted); }
+.liyaofei_atlas .liyaofei_home_area select {
+  max-width: 80%; min-height: 38px; padding: 6px 12px;
+  background: rgba(12, 10, 9, 0.88); color: var(--liyaofei_ink);
+  border: 1px solid rgba(224, 198, 150, 0.22); border-radius: 10px;
+}
+.liyaofei_atlas [data-pin][data-availability]::after,
+.liyaofei_atlas [data-venue][data-availability] .liyaofei_venue_line { background: var(--liyaofei_state_color); }
+.liyaofei_atlas [data-pin][data-availability] span { border-bottom: 2px solid var(--liyaofei_state_color); }
+.liyaofei_atlas .liyaofei_pin[hidden] { display: none !important; }
+
+@media (max-width: 780px) { .liyaofei_arena_layout { grid-template-columns: minmax(0, 1fr); gap: 14px; } .liyaofei_arena_stage { height: clamp(255px, 56vw, 380px); } .liyaofei_arena_facilities { padding: 12px; } .liyaofei_arena_body [data-camera-help] { font-size: 12px; } }
+@media (max-width: 560px) { .liyaofei_arena_main, .liyaofei_arena_nav > div, .liyaofei_arena_footer { width: calc(100% - 24px); } .liyaofei_arena_nav nav { gap: 12px; font-size: 12px; } .liyaofei_arena_brand { font-size: 15px; } .liyaofei_arena_head { align-items: flex-start; flex-direction: column; gap: 10px; margin: 16px 0 12px; } .liyaofei_arena_head > label { display: flex; align-items: center; gap: 9px; } .liyaofei_arena_head select { max-width: min(74vw, 310px); } .liyaofei_arena_tools, .liyaofei_arena_walkbar { padding: 8px 10px; gap: 6px; } .liyaofei_arena_booking { padding: 16px; } .liyaofei_arena_body h1 { font-size: 26px; } }
+@media (max-width: 360px) {
+  .liyaofei_header .liyaofei_ai-header-links { gap: 4px; }
+  .liyaofei_header .liyaofei_ai-entry, .liyaofei_header .liyaofei_header-profile { padding-inline: 6px; font-size: 12px; }
+  .liyaofei_header .liyaofei_ai-entry [aria-hidden="true"], .liyaofei_header .liyaofei_header-profile svg { display: none; }
+}
+@media (min-width: 600px) and (max-width: 690px) {
+  .liyaofei_unified .liyaofei_top-nav { gap: 4px; }
+  .liyaofei_unified .liyaofei_top-nav .liyaofei_nav-link { min-width: 46px; padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .liyaofei_partner-glow { animation: none; } }
+
+/* 李垚飞 · 24001010723 · 2026-12-06 */
+.liyaofei_arena_stage canvas[data-arcade-stage] { z-index: 2; cursor: default; pointer-events: none; }
+.liyaofei_arena_stage canvas[data-arcade-stage][hidden], [data-two-player-label][hidden] { display: none; }
+.liyaofei_arena_stage[data-game] .liyaofei_arena_hud { z-index: 3; pointer-events: none; }
+.liyaofei_arena_stage[data-game] .liyaofei_arena_markers { visibility: hidden; }
+.liyaofei_arena_stage[data-game] [data-flat] { display:none; }
+.liyaofei_arena_stage[data-paused]::after { content:"已暂停"; pointer-events:none; display:grid; place-items:center; position:absolute; inset:0; z-index:4; background:#0e0d0bb3; font-size:clamp(18px,4vw,32px); font-weight:700; color:#fff0cf; }
+.liyaofei_arena_body [data-pause-game] { min-width:60px; }
+.liyaofei_arena_body [data-game-panel] [data-save-status] { overflow-wrap:anywhere; }
+.liyaofei_arena_body [data-live-game] .liyaofei_arena_actions { flex-wrap:wrap; gap:6px; }
+@media (max-width:370px) {
+  body[data-challenge] [data-live-game] .liyaofei_arena_actions button { padding-inline:9px; font-size:13px; }
+}
+.liyaofei_arena_stage[data-game="basket"] canvas:first-of-type { cursor: crosshair; touch-action: none; }
+.liyaofei_arcade_players { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block: .6rem; color: #f0d99c; }
+.liyaofei_arcade_players input { width: 1.15rem; height: 1.15rem; accent-color: #ddbd6e; }
+.liyaofei_arcade_players small { color: #c3b9a4; }
+.liyaofei_arena_inputs { gap: .5rem; flex-wrap: wrap; }
+.liyaofei_arena_inputs button { border-color: #796440; font-variant-numeric: tabular-nums; }
+.liyaofei_arena_inputs button:active, .liyaofei_arena_inputs button[aria-pressed="true"] { background: #e3bf72; color: #18160e; }
+@media(max-width:760px){
+  .liyaofei_arena_stage[data-game]:not([data-game="basket"]) { aspect-ratio: 16/9; height: auto; min-height: 0; }
+  .liyaofei_arena_hud { top: 5px; left: 6px; padding: 2px 7px; gap: 6px; font-size: 11px; line-height: 1.3; border-radius: 7px; }
+  .liyaofei_arena_inputs { display: grid; grid-template-columns: repeat(auto-fit,minmax(65px,1fr)); }
+  .liyaofei_arena_inputs button { min-width: 0; }
+}
+@media(max-width:560px){
+  .liyaofei_arena_hud [data-hud-game] { display: none; }
+}
+
+/* A challenge uses the visual viewport. Keep the venue in flow for scroll restoration. */
+.liyaofei_arena_inputs [data-player]::before { content: attr(data-player); display: block; font-size: 11px; color: var(--liyaofei_accent-bright); }
+.liyaofei_arena_inputs [data-player="P2"]::before { color: #a1e7d3; }
+.liyaofei_arena_inputs [data-player="P2"] { border-color: #548d81; }
+.liyaofei_arena_inputs [data-player][aria-pressed=true]::before { color: inherit; }
+.liyaofei_arena_inputs[data-dual] { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+html:has(body[data-challenge]), body[data-challenge] { overflow: hidden; overscroll-behavior: none; }
+body[data-challenge] :is(.liyaofei_copilot,.liyaofei_arena_nav) { visibility: hidden; }
+body[data-challenge] .liyaofei_arena_viewer {
+  position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 3000;
+  background: linear-gradient(#0e1315 30%,#181612 78%,#100f0e);
+  display: grid; grid-template-rows: minmax(0,1fr) auto; border: none; border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: contain;
+}
+body[data-challenge] .liyaofei_arena_viewer > :not([data-stage],[data-game-panel]),
+body[data-challenge] [data-game-panel] > :not([data-live-game],[data-results]) { display: none; }
+body[data-challenge] .liyaofei_arena_stage[data-game] { height: 100%; aspect-ratio: auto; min-height: 0; }
+body[data-challenge] .liyaofei_arena_stage[data-game] [data-hud] {
+  display: flex; width: auto; top: 10px; left: 10px; padding: 6px 12px; gap: 12px;
+  font-size: 14px; border-radius: 12px; background: #0e0d0bea; z-index: 5;
+}
+body[data-challenge] [data-game-panel] { padding: 10px 14px; display: block; max-height: 66dvh; overflow: auto; }
+body[data-challenge] [data-live-game] { display: grid; gap: 10px; }
+body[data-challenge] [data-cue] { text-align: center; font-size: 15px; margin: 0; }
+body[data-challenge] [data-inputs] { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; }
+body[data-challenge] [data-inputs][data-dual] { grid-auto-flow: row; grid-template-columns: repeat(4,1fr); }
+body[data-challenge] [data-inputs] button {
+  padding: 4px; height: clamp(48px,8svh,72px); min-width: 0; font-size: 14px;
+  border-radius: 15px; color: #f6e8cb; background: linear-gradient(#302a20,#1e1b16);
+}
+body[data-challenge] [data-inputs] :is([data-game-action="hold"],[aria-pressed="true"]) {
+  color: #211505; background: linear-gradient(145deg,#ffe6b5,#d6ad69); font-weight: 700;
+}
+body[data-challenge] [data-inputs] [aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff0c8; transform: scale(.96); }
+body[data-challenge] [data-live-game] .liyaofei_arena_actions { justify-content: space-between; }
+body[data-challenge] .liyaofei_arena_actions button { min-height: 44px; }
+body[data-challenge] [data-results] { display: grid; gap: 10px; }
+@media (max-width: 780px), (pointer:coarse) and (max-width:1100px) {
+  .liyaofei_arena_body .liyaofei_arena_layout { grid-template-columns: minmax(0,1fr); }
+  .liyaofei_arena_body :is(.liyaofei_arena_tabs,.liyaofei_arena_walkbar,.liyaofei_arena_game,.liyaofei_arena_booking,.liyaofei_arena_facilities) button { min-height: 44px; min-width: 44px; }
+  .liyaofei_arena_nav > div { min-height: 54px; gap: 6px; }
+  .liyaofei_arena_nav nav { gap: 10px; }
+  .liyaofei_arena_head { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .liyaofei_arena_head label { flex-direction: column; font-size: 12px; }
+  .liyaofei_arena_head label select { max-width: 43vw; }
+  .liyaofei_arena_body .liyaofei_arena_walkbar { justify-content: center; }
+  .liyaofei_arena_body .liyaofei_arena_tools { gap: 8px; }
+  .liyaofei_arena_body [data-model-label] { order: -1; width: 100%; }
+  .liyaofei_arena_footer { flex-wrap: wrap; }
+  .liyaofei_arena_filters > label { min-width: 0; }
+  .liyaofei_arena_filters :is(input,select) { width: 100%; max-width: 100%; min-width: 0; }
+  .liyaofei_arena_game_head { flex-wrap: wrap; }
+}
+@media (orientation:landscape) and (max-height: 600px) {
+  body[data-challenge]:has([data-live-game]:not([hidden])) .liyaofei_arena_viewer {
+    grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto;
+  }
+  body[data-challenge] [data-game-panel] { padding: 6px 10px; }
+  body[data-challenge] [data-live-game] { grid-template-columns: auto 1fr auto auto; align-items: center; gap: 6px; }
+  body[data-challenge] [data-live-game] .liyaofei_arena_actions { display: contents; }
+  body[data-challenge] [data-live-game] [data-exit-game] { grid-area: 1/1; }
+  body[data-challenge] [data-live-game] [data-pause-game] { grid-area: 1/3; }
+  body[data-challenge] [data-live-game] [data-end-game] { grid-area: 1/4; }
+  body[data-challenge] [data-cue] { grid-area: 1/2; font-size: 13px; padding-bottom: 10px; }
+  body[data-challenge] [data-meter] { grid-area: 1/2; align-self: end; height: 8px; }
+  body[data-challenge] [data-inputs] { display: contents; }
+  body[data-challenge] [data-inputs][data-dual] { display: contents; }
+  body[data-challenge] [data-inputs] button {
+    position: absolute; width: clamp(60px,10vw,102px); height: 56px; bottom: calc(68px + env(safe-area-inset-bottom));
+    left: max(8px,env(safe-area-inset-left)); z-index: 6; background-color: #231e17;
+  }
+  body[data-challenge] [data-inputs] button:nth-child(even) { left: auto; right: max(8px,env(safe-area-inset-right)); }
+  body[data-challenge] [data-inputs] button:nth-child(n+3) { bottom: calc(132px + env(safe-area-inset-bottom)); }
+  body[data-challenge] [data-inputs]:not([data-dual]) [data-game-action="right"]:nth-child(2):nth-last-child(2) { right: auto; left: max(8px,env(safe-area-inset-left)); bottom: calc(132px + env(safe-area-inset-bottom)); }
+  body[data-challenge] [data-inputs] button:nth-child(3):last-child { left: auto; right: max(8px,env(safe-area-inset-right)); bottom: calc(68px + env(safe-area-inset-bottom)); height: 84px; }
+  body[data-challenge] [data-inputs][data-dual] button { width: 54px; left: max(6px,env(safe-area-inset-left)); }
+  body[data-challenge] [data-inputs][data-dual] button:nth-child(even) { margin-inline: 58px; }
+  body[data-challenge] [data-inputs][data-dual] button:nth-child(5),body[data-challenge] [data-inputs][data-dual] button:nth-child(6) { bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body[data-challenge] [data-inputs][data-dual] button[data-player="P2"] { left: auto; right: max(6px,env(safe-area-inset-right)); margin-inline:0; }
+  body[data-challenge] [data-inputs][data-dual] button:is([data-game-action="p2-left"],[data-game-action="p2-jump"]) { margin-right:58px; }
+  body[data-challenge] .liyaofei_arena_stage[data-game]:not([data-game="basket"]) { width: calc(100% - clamp(140px,22vw,226px)); justify-self: center; }
+  body[data-challenge]:has([data-dual]) .liyaofei_arena_stage[data-game="badminton"] { width: calc(100% - 248px); }
+}
+
+.liyaofei_quality { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #e6d8c1; }
+.liyaofei_quality select { border: 1px solid #6e5939; border-radius: 10px; color: #f4d9a6; background: #191611; padding: 6px; }
+.liyaofei_arena_stage[data-view-mode=overhead] canvas { touch-action: pan-y; }
+.liyaofei_arena_stage[data-view-mode=walk] canvas { touch-action: none; }
+@media (pointer:coarse), (max-width:780px) {
+  .liyaofei_quality select { min-height: 44px; }
+  .liyaofei_arena_body .liyaofei_arena_tools .liyaofei_arena_lighting { order: 2; width: 100%; gap: 6px; }
+  .liyaofei_arena_body .liyaofei_arena_tools [data-model-label] { order: 3; }
+  .liyaofei_arena_body .liyaofei_arena_lighting .liyaofei_light_dimmer { flex: 1 0 100%; }
+  .liyaofei_arena_body .liyaofei_light_dimmer input[type=range] { width: 100%; }
+  .liyaofei_arena_body .liyaofei_arena_tabs { gap: 4px; }
+  .liyaofei_arena_body .liyaofei_arena_tabs button { padding-inline: 7px; font-size: 13px; }
+}
+@media (orientation:portrait) {
+  body[data-challenge] .liyaofei_arena_viewer:has([data-arcade-stage]) {
+    grid-template-rows: minmax(52px,1fr) min(56.25vw,37dvh) minmax(0,1fr) auto;
+    background: radial-gradient(ellipse at 50% 0%,#352c1c6b,transparent 56%),#0f1011;
+  }
+  body[data-challenge] .liyaofei_arena_viewer:has([data-arcade-stage])::before {
+    content: attr(data-sport-name); align-self: center; justify-self: center;
+    margin-bottom: 36px; font-size: clamp(18px,3dvh,26px); font-weight: 700; color: #fae2b6;
+  }
+  body[data-challenge] .liyaofei_arena_viewer:has([data-arcade-stage])::after {
+    content: "横屏可放大赛场"; grid-row: 3; align-self: center; justify-self: center; font-size: 13px; color: #bfad91;
+  }
+  body[data-challenge] .liyaofei_arena_viewer:has([data-arcade-stage]) [data-game-panel] { grid-row: 4; }
+  body[data-challenge] .liyaofei_arena_stage[data-game]:has([data-arcade-stage]) { overflow: visible; }
+  body[data-challenge] [data-stage]:has([data-arcade-stage]) canvas:first-of-type { visibility: hidden; }
+  body[data-challenge] .liyaofei_arena_stage[data-game]:has([data-arcade-stage]) [data-hud] {
+    left: 50%; transform: translateX(-50%); top: clamp(-74px,-6dvh,-38px); white-space: nowrap;
+  }
+}
+@media (orientation:landscape) and (max-height:600px) {
+  body[data-challenge] [data-game]:not([data-game=basket]) [data-hud] { left: 0; top: 0; gap: 5px; font-size: 12px; padding: 4px; }
+  body[data-challenge] [data-hud-game] { display: none; }
+  body[data-challenge] [data-inputs][data-dual] button[data-player="P1"] { right: auto; }
+}

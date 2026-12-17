@@ -1,0 +1,39 @@
+{
+  "displayName": "李垚飞",
+  "studentId": "24001010723",
+  "preferredSports": ["跑步", "羽毛球"],
+  "weeklyRecords": [
+    {
+      "label": "周一",
+      "minutes": 25
+    },
+    {
+      "label": "周二",
+      "minutes": 40
+    },
+    {
+      "label": "周三",
+      "minutes": 0
+    },
+    {
+      "label": "周四",
+      "minutes": 35
+    },
+    {
+      "label": "周五",
+      "minutes": 20
+    },
+    {
+      "label": "周六",
+      "minutes": 60
+    },
+    {
+      "label": "周日",
+      "minutes": 0
+    }
+  ],
+  "summary": {
+    "weeklyMinutes": 180,
+    "activeDays": 5
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- 李垚飞 · 24001010723 · 2026-12-06 -->
+<!-- 李垚飞 · 24001010723 · 2026-12-05 -->
+<html lang="zh-CN" class="liyaofei_unified">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151e"><title>场馆模型管理 · 跃动校园</title>
+    <script src="js/liyaofei_site.js"></script>
+  <link rel="icon" href="images/track.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/liyaofei.css"><link rel="stylesheet" href="css/unified.css">
+  <link rel="stylesheet" href="css/liyaofei-models.css"><script type="module" src="js/pages/liyaofei_models.js"></script>
+<link rel="stylesheet" href="css/liyaofei-admin.css">
+    <script type="module" src="js/pages/liyaofei_admin_shell.js"></script>
+    <link rel="stylesheet" href="css/liyaofei-areas.css" />
+  <link rel="stylesheet" href="css/liyaofei_v8.css" />
+</head>
+<body class="liyaofei_modelpage">
+  <a class="liyaofei_skip" href="#liyaofei_models">跳到主要内容</a>
+  <header class="liyaofei_modelbar"><div><a href="index.html">跃动校园</a><span> / </span><a href="admin.html">管理后台</a></div><a href="venues.html">场馆列表 ↗</a></header>
+  <main id="liyaofei_models" class="liyaofei_modelmain">
+    <h1>场馆模型管理</h1>
+    <div id="liyaofei_notice" role="status" aria-live="polite">正在检查管理员权限…</div>
+    <p id="liyaofei_error" role="alert" hidden></p>
+    <div id="liyaofei_access" hidden></div>
+    <section id="liyaofei_work" hidden>
+      <div class="liyaofei_modeltoolbar"><label>当前场馆<select id="liyaofei_venue"></select></label><button id="liyaofei_reload" type="button">重新载入</button></div>
+      <div id="liyaofei_panels" class="liyaofei_modelgrid" hidden>
+        <section class="liyaofei_modelcard"><h2>模型文件</h2>
+          <ul id="liyaofei_files" class="liyaofei_filelist"></ul>
+          <form id="liyaofei_upload"><fieldset><legend>导入草稿</legend>
+            <label>选择 GLB 文件<input id="liyaofei_file" type="file" accept=".glb,model/gltf-binary" required></label>
+            <p class="liyaofei_modelnote">每个文件最多 8 MiB。请使用包含网格和贴图的独立 GLB 2.0 文件。</p>
+            <button type="submit">上传为草稿</button>
+          </fieldset></form>
+          <a class="liyaofei_modellink" id="liyaofei_venue_link" href="venues.html">查看场馆与预约 →</a>
+        </section>
+        <section class="liyaofei_modelcard" aria-labelledby="liyaofei_editor_title">
+          <h2 id="liyaofei_editor_title">地图配置</h2><p id="liyaofei_editor_note" class="liyaofei_modelnote"></p>
+          <form id="liyaofei_editor" hidden><fieldset>
+            <legend>位置与方向</legend><div class="liyaofei_coordinates">
+              <label>X 坐标<input name="x" type="number" min="-10000" max="10000" step="any" required></label>
+              <label>Y 高度<input name="y" type="number" min="-10000" max="10000" step="any" required></label>
+              <label>Z 坐标<input name="z" type="number" min="-10000" max="10000" step="any" required></label>
+              <label>缩放比例<input name="scale" type="number" min="0.001" max="1000" step="any" required></label>
+              <label>方向（度）<input name="yaw" type="number" min="-360" max="360" step="any" required></label>
+            </div>
+          </fieldset><fieldset><legend>节点与业务区域</legend><p class="liyaofei_modelnote" id="liyaofei_mapnote"></p>
+            <div id="liyaofei_bindings"></div><button id="liyaofei_add" type="button">添加映射</button>
+          </fieldset>
+          <div class="liyaofei_modelactions"><button type="submit" value="publish" class="liyaofei_primary" id="liyaofei_publish">发布模型</button><button type="submit" value="draft" id="liyaofei_save">保存草稿</button><button type="button" id="liyaofei_remove" class="liyaofei_remove">放弃草稿</button></div>
+          </form>
+        </section>
+      </div>
+    </section>
+    <noscript>请启用 JavaScript 以管理模型。也可<a href="venues.html">返回场馆列表</a>。</noscript>
+  </main>
+  <footer class="liyaofei_footer liyaofei_modelfooter">跃动校园 · 管理后台　<a href="/liyaofei_prompt.md">提示词记录</a></footer>
+</body></html>

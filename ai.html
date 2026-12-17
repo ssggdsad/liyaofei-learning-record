@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex -->
+<!-- 李垚飞 · 24001010723 · 2026-12-06 -->
+<!-- 李垚飞 · 24001010723 · 2026-12-05 更新 -->
+<html lang="zh-CN" class="liyaofei_ai-root">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f"><title>AI 助手 · 跃动校园</title>
+    <script src="js/liyaofei_site.js"></script>
+  <link rel="icon" href="images/track.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/liyaofei.css"><link rel="stylesheet" href="css/liyaofei_ai.css">
+  <script type="module" src="js/liyaofei_ai.js"></script>
+  <link rel="stylesheet" href="css/liyaofei-areas.css" />
+  <link rel="stylesheet" href="css/liyaofei_v8.css" />
+</head>
+<body class="liyaofei_ai-page" data-ai-page="chat">
+  <a class="liyaofei_ai-skip" href="#liyaofei_ai-main">跳到主要内容</a>
+  <header class="liyaofei_ai-bar"><div class="liyaofei_ai-wrap liyaofei_ai-bar-inner">
+    <a class="liyaofei_ai-brand" href="index.html"><span class="liyaofei_ai-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M31 12.5H14a7.5 7.5 0 1 0 0 15h3a8.5 8.5 0 0 0 8-11M30.5 17H14a3 3 0 0 0 0 6h3a4 4 0 0 0 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>跃动校园</a>
+    <nav aria-label="助手导航"><a href="index.html">回到首页</a><a href="ai-kb.html">知识库</a><a href="bookings.html">我的预约</a></nav>
+  </div></header>
+  <main id="liyaofei_ai-main" class="liyaofei_ai-wrap liyaofei_ai-main">
+    <div class="liyaofei_ai-heading"><div><div class="liyaofei_ai-overline"><span></span> 对话 / 课程演示</div><h1>AI 运动中枢</h1><p>聊日常、看图片，或按运动、日期和时间查找可预约的场地。</p></div><span class="liyaofei_ai-status" id="liyaofei_ai-status">正在连接本机服务…</span></div>
+    <p id="liyaofei_ai-gate" class="liyaofei_ai-gate" role="status" hidden></p>
+    <div class="liyaofei_ai-grid">
+      <aside class="liyaofei_ai-sidebar" aria-labelledby="liyaofei_ai-history-name">
+        <div class="liyaofei_ai-side-title"><h2 id="liyaofei_ai-history-name">会话</h2><button id="liyaofei_ai-new" type="button" class="liyaofei_ai-btn liyaofei_ai-small" disabled>＋ 新对话</button></div>
+        <p id="liyaofei_ai-history-empty" class="liyaofei_ai-muted">登录后可保存和回看对话。</p>
+        <ul id="liyaofei_ai-sessions" class="liyaofei_ai-session-list"></ul>
+        <div class="liyaofei_ai-session-actions" id="liyaofei_ai-session-actions" hidden><button id="liyaofei_ai-rename" class="liyaofei_ai-link" type="button">重命名</button><button id="liyaofei_ai-delete" class="liyaofei_ai-link" type="button">删除</button></div>
+        <p class="liyaofei_ai-side-note"><strong>能力与隐私</strong><br>日常对话由模型生成，项目问题可参考知识库。找场馆读取公开余量，查我的预约需要登录。公开余量可生成模型推荐；个人查询只在本机处理，不保存到 AI 会话。</p>
+        <section class="liyaofei_ai_shortcuts" aria-labelledby="liyaofei_ai_shortcuts_title">
+          <h3 id="liyaofei_ai_shortcuts_title">校园热门直达</h3>
+          <nav aria-labelledby="liyaofei_ai_shortcuts_title"><a href="venues.html">场馆与余量</a><a href="partners.html">运动约伴</a></nav>
+          <p><strong>快捷提问提示</strong>带上日期和时段，例如“明天下午哪里能打羽毛球？”</p>
+        </section>
+      </aside>
+      <section class="liyaofei_ai-conversation" aria-labelledby="liyaofei_ai-room-name">
+        <div class="liyaofei_ai-room-bar"><h2 id="liyaofei_ai-room-name">对话</h2></div>
+        <div id="liyaofei_ai-feed" class="liyaofei_ai-feed" role="log" aria-label="对话消息">
+          <div id="liyaofei_ai-welcome" class="liyaofei_ai-welcome"><span class="liyaofei_ai-welcome-tag">从一个问题开始</span><h3>这次想去哪儿运动？</h3><p>选一个场景直接提问，或在同一输入框继续对话。</p><div class="liyaofei_ai-examples" id="liyaofei_ai-examples"></div></div>
+        </div>
+        <form id="liyaofei_ai-form" class="liyaofei_ai-form">
+          <div class="liyaofei_ai-modes" role="group" aria-label="对话模式">
+            <button type="button" data-ai-mode="chat" aria-pressed="true">对话</button>
+            <button type="button" data-ai-mode="venues" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>找场馆</button>
+            <button type="button" data-ai-mode="bookings" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M7.5 3v4m9-4v4m-13 3h17m-12 5 2 2 4.5-4.5"/></svg>查我的预约</button>
+          </div>
+          <label class="liyaofei_ai-label" for="liyaofei_ai-input">你的问题</label>
+          <textarea id="liyaofei_ai-input" placeholder="例如：帮我写一条校园运动会宣传文案。" rows="3" maxlength="1200" disabled></textarea>
+          <div id="liyaofei_ai-image-draft" class="liyaofei_ai-image-draft" hidden>
+            <img id="liyaofei_ai-image-preview" alt="待发送的图片预览"><div><strong id="liyaofei_ai-image-name"></strong><small>待发送 · 只有点击发送后才上传</small></div>
+            <button id="liyaofei_ai-image-remove" type="button" class="liyaofei_ai-link" aria-label="移除待发送图片">移除</button>
+          </div>
+          <div class="liyaofei_ai-form-actions"><div id="liyaofei_ai-image-tools" class="liyaofei_ai-image-tools">
+            <button id="liyaofei_ai-image-add" class="liyaofei_ai-btn liyaofei_ai-attach" type="button" aria-describedby="liyaofei_ai-privacy" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.35"/><path d="m3 14 4.5-4.5 3.5 3.5 2.5-2.5 4 4" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="13.5" cy="7" r="1" fill="currentColor"/></svg>图片</button>
+            <input id="liyaofei_ai-image-file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-label="选择一张 PNG 或 JPEG 图片" hidden>
+          </div><label for="liyaofei_ai-model" class="liyaofei_ai-model">模型 <select id="liyaofei_ai-model" disabled><option value="gpt-6-luna">gpt-6-luna</option><option value="gpt-6.1-terra">gpt-6.1-terra</option></select></label><span class="liyaofei_ai-local" id="liyaofei_ai-local" hidden>仅查询本机数据库</span><button id="liyaofei_ai-stop" type="button" class="liyaofei_ai-btn" hidden>停止等待</button><button id="liyaofei_ai-send" class="liyaofei_ai-btn liyaofei_ai-primary" type="submit" disabled>发送 <span aria-hidden="true">↑</span></button></div>
+          <p id="liyaofei_ai-vision-status" class="liyaofei_ai-guidance" aria-live="polite" hidden></p>
+          <p id="liyaofei_ai-privacy" class="liyaofei_ai-guidance">文字、图片和相关资料会交给 ValeClouds；同一会话的近期追问可能再次发送该图片。请勿提交密码、密钥或敏感资料。图片为 PNG / JPEG，每次 1 张、最多 4 MB。</p>
+          <p class="liyaofei_ai-feedback" id="liyaofei_ai-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <details id="liyaofei_ai-course" class="liyaofei_ai-course" hidden><summary>课堂取证 · 实际服务往返（公开样例）</summary><div class="liyaofei_ai-evidence" id="liyaofei_ai-course-data"><section><h2>实际发送给 ValeClouds</h2><pre id="liyaofei_ai-course-request"></pre></section><section><h2>ValeClouds 实际返回</h2><pre id="liyaofei_ai-course-response"></pre></section></div></details>
+  </main>
+  <footer class="liyaofei_footer liyaofei_ai-wrap liyaofei_ai-footer"><span>跃动校园 · 本机课程演示，非学校官方系统</span><a href="/liyaofei_prompt.md">提示词记录</a></footer>
+  <noscript>请启用 JavaScript 后使用助手。</noscript>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* 李垚飞 · 24001010723 · 2026-12-06 */
+/* 李垚飞 · 24001010723 · 2026-12-05 重构 · 运动搭子与赛事管理黑金曜石面板 */
+.liyaofei_events-layout { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(17rem, 1fr); gap: 22px; align-items: start; margin-block: 22px 48px; }
+.liyaofei_events-layout > *, .liyaofei_event-form > * { min-width: 0; }
+.liyaofei_event-panel {
+  position: relative; overflow: hidden;
+  background: var(--liyaofei_card, rgba(20, 17, 15, 0.80));
+  backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--liyaofei_line, rgba(224, 198, 150, 0.14));
+  border-radius: 16px;
+  padding: clamp(18px, 2.8vw, 28px);
+  margin-block-end: 16px;
+  color: var(--liyaofei_ink);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.10), 0 22px 52px -20px rgba(0, 0, 0, 0.68);
+}
+.liyaofei_event-panel h2, .liyaofei_event-panel h3 { margin: 0 0 12px; font-weight: 600; color: var(--liyaofei_ink); }
+.liyaofei_event-panel p, .liyaofei_event-line p { overflow-wrap: anywhere; }
+.liyaofei_event-line { padding: 16px 0; border-bottom: 1px solid var(--liyaofei_line); display: grid; gap: 7px; overflow-wrap: anywhere; }
+.liyaofei_event-line:last-child { border-bottom: 0; padding-bottom: 4px; }
+.liyaofei_event-line :is(h3, p), .liyaofei_event-form p { margin: 0; }
+.liyaofei_event-form { display: grid; gap: 14px; }
+.liyaofei_event-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--liyaofei_ink); }
+.liyaofei_event-form :is(input, select, textarea), .liyaofei_events-layout select, .liyaofei_party_filters :is(select,input[type="search"]) {
+  min-width: 0; width: 100%;
+  border: 1px solid rgba(224, 198, 150, 0.20); border-radius: 10px;
+  padding: 10px 13px; background: rgba(10, 9, 8, 0.86); color: var(--liyaofei_ink);
+  font: inherit; box-sizing: border-box; color-scheme: dark;
+  transition: border-color var(--liyaofei_ease);
+}
+.liyaofei_event-form :is(input, select, textarea):focus { border-color: var(--liyaofei_accent); outline: none; }
+.liyaofei_event-form textarea { min-height: 5.5rem; resize: vertical; }
+.liyaofei_event-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.liyaofei_event-info { color: var(--liyaofei_muted); font-size: 13px; line-height: 1.65; }
+.liyaofei_event-feedback { color: var(--liyaofei_accent-bright); min-height: 1.4em; font-size: 13px; overflow-wrap: anywhere; }
+.liyaofei_event-panel .liyaofei_actions { flex-wrap: wrap; align-items: center; gap: 10px; }
+.liyaofei_event-panel .liyaofei_actions > .liyaofei_button { flex: 0 0 auto; width: auto; min-height: 40px; padding-inline: 18px; white-space: normal; }
+.liyaofei_event-panel .liyaofei_button { min-height: 40px; white-space: normal; }
+.liyaofei_event-panel button:disabled { opacity: .55; cursor: not-allowed; }
+.liyaofei_event-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--liyaofei_line); }
+.liyaofei_event-tabs [data-feed="refresh"] { margin-left: auto; }
+.liyaofei_event-tabs button[aria-pressed=true] { border-color: var(--liyaofei_accent); color: var(--liyaofei_accent-bright); background: rgba(216, 181, 116, 0.14); }
+.liyaofei_event-member { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--liyaofei_line); }
+@media (max-width: 780px) { .liyaofei_events-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; } .liyaofei_event-pair { grid-template-columns: minmax(0, 1fr); } }
+
+.liyaofei_party_stats{border-block:1px solid #6e5b3d;padding:1rem;color:#ecd09a}.liyaofei_party_filters{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-block:1rem}.liyaofei_party_filters label,[data-message-form] label{display:grid;gap:.3rem}.liyaofei_party_filters label:last-child{display:flex;align-items:center}.liyaofei_party_cover{width:100%;height:100px;object-fit:cover;border-radius:.5rem}.liyaofei_event-line progress{display:block;width:100%;height:.5rem;accent-color:#d8b373;margin:.75rem 0}.liyaofei_event-line details{padding:.7rem 0;border-top:1px solid #5d5039;margin-top:.6rem}.liyaofei_event-line details summary{cursor:pointer}.liyaofei_event-form[hidden]{display:none}.liyaofei_events-layout aside{align-self:start}@media(min-width:900px){.liyaofei_events-layout aside{position:sticky;top:80px}}
+
+.liyaofei_party_filters {align-items:end}.liyaofei_party_filters label{min-width:0}.liyaofei_party_filters :is(select,input[type="search"]),.liyaofei_party_filters label:last-child{min-height:44px}.liyaofei_party_filters :focus-visible{outline:2px solid var(--liyaofei_accent);outline-offset:2px}
+@media(max-width:600px){.liyaofei_party_filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.liyaofei_party_filters label{margin:0}}

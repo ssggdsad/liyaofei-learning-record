@@ -1,0 +1,221 @@
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex */
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-14 | 大模型：Codex */
+/* 李垚飞 · 24001010723 · 2026-12-06 */
+/* 李垚飞 · 24001010723 · 2026-12-05 重构 · 黑金曜石管理驾驶舱仪表盘与分页 */
+.liyaofei_overview { animation: liyaofei_chart-enter 280ms cubic-bezier(.16, 1, .3, 1) both; }
+.liyaofei_overview-head { align-items: flex-start; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.liyaofei_overview-head h2, .liyaofei_chart h3 { margin: 0 0 6px; font-weight: 600; letter-spacing: -.015em; }
+.liyaofei_stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 20px; }
+.liyaofei_stat {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--liyaofei_line, rgba(224, 198, 150, 0.14));
+  border-radius: 16px;
+  padding: clamp(16px, 2.4vw, 24px);
+  background: var(--liyaofei_card, rgba(20, 17, 15, 0.80));
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.11), 0 18px 42px -18px rgba(0, 0, 0, 0.68);
+}
+.liyaofei_stat::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0;
+  background: radial-gradient(300px circle at var(--liyaofei_mx, 50%) var(--liyaofei_my, 0%), rgba(232, 198, 134, 0.12), transparent 62%);
+  transition: opacity 260ms ease;
+}
+.liyaofei_stat[data-liyaofei-lit="1"]::after { opacity: 1; }
+.liyaofei_stat dt { color: var(--liyaofei_muted); font-size: 12px; letter-spacing: .08em; }
+.liyaofei_stat dd {
+  margin: 8px 0 0; font-size: clamp(1.85rem, 3.6vw, 2.65rem); font-weight: 650;
+  color: var(--liyaofei_accent-bright, #f0d6a4); font-variant-numeric: tabular-nums;
+  line-height: 1.08; overflow-wrap: anywhere;
+}
+.liyaofei_chart { padding: clamp(18px, 2.8vw, 28px); }
+.liyaofei_chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.liyaofei_chart-rate {
+  display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 650; color: var(--liyaofei_accent-bright);
+  background: rgba(216, 181, 116, 0.12); border: 1px solid rgba(216, 181, 116, 0.30);
+  font-variant-numeric: tabular-nums;
+}
+.liyaofei_chart-layout { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 26px; align-items: center; margin-top: 22px; }
+.liyaofei_donut-wrap { position: relative; width: 148px; height: 148px; display: grid; place-items: center; }
+.liyaofei_donut { width: 148px; height: 148px; transform: rotate(-90deg); }
+.liyaofei_donut-track { fill: none; stroke: rgba(224, 198, 150, 0.10); stroke-width: 13; }
+.liyaofei_donut-seg { fill: none; stroke-width: 13; stroke-linecap: butt; transition: stroke-dasharray 480ms cubic-bezier(.16, 1, .3, 1); }
+.liyaofei_donut-confirmed { stroke: var(--liyaofei_accent, #d8b574); filter: drop-shadow(0 0 8px rgba(216, 181, 116, 0.34)); }
+.liyaofei_donut-cancelled { stroke: #5a5248; }
+.liyaofei_donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-variant-numeric: tabular-nums; }
+.liyaofei_donut-center strong { font-size: 1.7rem; font-weight: 650; line-height: 1.05; color: var(--liyaofei_ink); }
+.liyaofei_donut-center small { margin-top: 4px; font-size: .74rem; color: var(--liyaofei_muted); }
+.liyaofei_chart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.liyaofei_chart li { display: grid; align-items: center; grid-template-columns: 5.5em minmax(0, 1fr) auto; gap: 14px; font-variant-numeric: tabular-nums; }
+.liyaofei_chart li span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+.liyaofei_legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.liyaofei_legend-confirmed { background: var(--liyaofei_accent, #d8b574); }
+.liyaofei_legend-cancelled { background: #5a5248; }
+.liyaofei_chart progress.liyaofei_bar {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: none; min-width: 0;
+  height: .66rem; border: 0; border-radius: 999px; overflow: hidden;
+  background: rgba(224, 198, 150, 0.10); accent-color: var(--liyaofei_accent, #d8b574);
+}
+.liyaofei_chart progress.liyaofei_bar::-webkit-progress-bar { background: rgba(224, 198, 150, 0.10); border-radius: 999px; }
+.liyaofei_chart progress.liyaofei_bar::-webkit-progress-value { background: linear-gradient(90deg, var(--liyaofei_accent-deep, #b28a45), var(--liyaofei_accent-bright, #f0d6a4)); border-radius: 999px; }
+.liyaofei_chart progress.liyaofei_bar::-moz-progress-bar { background: var(--liyaofei_accent, #d8b574); border-radius: 999px; }
+.liyaofei_chart progress.liyaofei_bar-cancelled::-webkit-progress-value { background: #5a5248; }
+.liyaofei_chart progress.liyaofei_bar-cancelled::-moz-progress-bar { background: #5a5248; }
+.liyaofei_pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.liyaofei_pager [role=status] { text-align: center; }
+@keyframes liyaofei_chart-enter { from { opacity: .68; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 680px) { .liyaofei_chart-layout { grid-template-columns: 1fr; justify-items: center; } .liyaofei_chart-bars { width: 100%; } }
+@media (max-width: 599px) { .liyaofei_stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .liyaofei_overview, .liyaofei_donut-seg { animation: none; transition: none; } }
+
+.liyaofei_staff_layout { padding-inline-start: 210px; color-scheme: dark; }
+.liyaofei_staff_layout > header { display: none; }
+/* The staff layout owns its navigation even while the account is loading. */
+.liyaofei_unified body:is([data-page="admin"],[data-page="areas-admin"],[data-page="events-admin"]) > .liyaofei_bottom-nav { display: none; }
+.liyaofei_unified body.liyaofei_app.liyaofei_staff_layout { --liyaofei_nav-offset: 0px; padding-bottom: env(safe-area-inset-bottom,0px); }
+.liyaofei_staff_side {
+  position: fixed; inset: 0 auto 0 0; z-index: 40; width: 210px; box-sizing: border-box;
+  display: flex; flex-direction: column; padding: 28px 16px; overflow-y: auto;
+  background: #171614; color: #ecdfc3; border-right: 1px solid #514532;
+}
+.liyaofei_staff_side nav { display: grid; gap: 7px; margin-block: 22px 12px; }
+.liyaofei_staff_side nav a, .liyaofei_staff_side button, .liyaofei_ops button, .liyaofei_template button {
+  color: #ecdfc3; background: #24211d; border: 1px solid #685840; padding: .55em .7em; border-radius: 6px;
+}
+.liyaofei_staff_side a[aria-current] { background: #433927; border-color: #bd9c67; }
+.liyaofei_staff_side .liyaofei_staff_toggle { display: none; }
+.liyaofei_staff_side .liyaofei_staff_exit { margin-block-start: auto; min-height: 44px; }
+.liyaofei_ops{margin:1rem 0;padding:1rem;border:1px solid #5a4e3a;border-radius:12px;min-width:0}.liyaofei_ops svg{width:min(100%,560px)}.liyaofei_ops_metrics{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.liyaofei_ops ol{max-height:14rem;overflow:auto}.liyaofei_ops progress{display:block;max-width:95%;accent-color:#d7b67c}.liyaofei_ops article{margin:.5rem 0;padding:.8rem;background:#201e1b;overflow-wrap:anywhere}.liyaofei_ops details,.liyaofei_template{padding:.7rem 0}.liyaofei_reset_dialog{color-scheme:dark;background:#201d19;color:#f3e6d0;border:1px solid #9c8157;border-radius:12px;padding:1.5rem;max-width:90vw}.liyaofei_reset_dialog label{display:grid}.liyaofei_reset_dialog::backdrop{background:#0009}
+.liyaofei_student-history {
+  margin-top: .75rem;
+  padding: .7rem .85rem;
+  border-inline-start: 3px solid #d7b67c;
+  background: #211d17;
+  color: #eee3d1;
+  font-size: .93rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.liyaofei_today-orders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  margin-block: .75rem;
+}
+.liyaofei_today-orders a {
+  display: grid;
+  align-content: space-between;
+  gap: .4rem;
+  padding: .8rem 1rem;
+  color: #e8dcc6;
+  background: #201c17;
+  border: 1px solid #574934;
+  border-radius: .75rem;
+  font-size: .92rem;
+  text-decoration: none;
+}
+.liyaofei_today-orders strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  color: #f4d396;
+}
+.liyaofei_today-orders a:is(:hover,:focus-visible) { border-color: #ebc681; background: #32291d; }
+.liyaofei_today-orders a[data-today-phase="verifiable"] strong { color: #98d9be; }
+.liyaofei_ops [data-today] { margin-bottom: 1.25rem; }
+.liyaofei_ops [data-today] small { font-weight: 400; color: #c9baa7; }
+@media (max-width: 720px) {
+  .liyaofei_today-orders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .liyaofei_today-orders a { padding: .65rem; }
+}
+@media (max-width: 900px) {
+  .liyaofei_staff_layout { padding-inline-start: 0; }
+  .liyaofei_staff_side {
+    position: sticky; inset: 0 auto auto; width: 100%; flex-direction: row; align-items: center;
+    gap: 6px; padding: 6px 10px; border: 0; border-bottom: 1px solid #514532; overflow: visible;
+  }
+  .liyaofei_staff_side > strong { flex: 1; min-width: 0; line-height: 1.3; }
+  .liyaofei_staff_side .liyaofei_staff_toggle, .liyaofei_staff_side .liyaofei_staff_exit {
+    display: block; flex: none; min-height: 44px; margin: 0; padding-inline: .65em; font-size: .8125rem;
+  }
+  .liyaofei_staff_side nav {
+    display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 64px);
+    overflow: auto; background: #171614; padding: 12px; margin: 0;
+  }
+  .liyaofei_staff_side[data-open] nav { display: grid; }
+}
+
+.liyaofei_editor-sheet {
+  width: min(100vw,680px); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: auto;
+  padding: max(14px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset-bottom));
+  border: 0; color: var(--liyaofei_ink); background: #13110f; overscroll-behavior: contain;
+}
+.liyaofei_editor-sheet::backdrop { background: #080706bb; }
+html:has(.liyaofei_editor-sheet[open]) { overflow: hidden; }
+.liyaofei_editor-sheet .liyaofei_manage-editor { margin: 0; width: 100%; }
+.liyaofei_editor-sheet .liyaofei_actions { position: sticky; bottom: 0; background: #181510; padding-block: 10px; }
+@media (max-width: 900px) {
+  .liyaofei_staff_layout .liyaofei_staff_side { z-index: 50; height: auto; gap: 5px; }
+  .liyaofei_staff_side > strong { font-size: 14px; overflow-wrap: anywhere; }
+  .liyaofei_staff_layout :is(.liyaofei_staff_side a,button,select,input:not([type=checkbox],[type=radio])) { min-height: 44px; }
+  .liyaofei_staff_layout :is(.liyaofei_manage,.liyaofei_manage-list,.liyaofei_manage-row > div,.liyaofei_stat,.liyaofei_chart,.liyaofei_overview,.liyaofei_event-panel,.liyaofei_area-edit,.liyaofei_modelgrid > *,label) { min-width: 0; overflow-wrap: anywhere; }
+  .liyaofei_staff_layout :is(input,select,textarea,img,svg) { max-width: 100%; min-width: 0; }
+  .liyaofei_staff_layout .liyaofei_manage-toolbar { flex-wrap: wrap; gap: 10px; }
+  .liyaofei_staff_layout .liyaofei_manage-list { display: grid; background: none; border: 0; box-shadow: none; gap: 12px; }
+  .liyaofei_staff_layout .liyaofei_manage-row { display: grid; grid-template-columns: minmax(0,1fr); border: 1px solid #534733; background: #191713; border-radius: 14px; padding: 15px; gap: 12px; }
+  .liyaofei_staff_layout .liyaofei_manage-actions { display: flex; justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
+  .liyaofei_staff_layout .liyaofei_manage-actions .liyaofei_button { flex: 1 1 96px; min-height: 44px; }
+  .liyaofei_staff_layout .liyaofei_ops { padding: 12px; }
+  .liyaofei_staff_layout .liyaofei_stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .liyaofei_staff_layout .liyaofei_chart-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .liyaofei_staff_layout .liyaofei_donut-wrap { margin-inline: auto; }
+  .liyaofei_staff_layout .liyaofei_manage-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(160px,100%),1fr)); }
+  .liyaofei_staff_layout .liyaofei_modelmain { margin: 16px auto; }
+  .liyaofei_staff_layout .liyaofei_modelgrid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 540px) {
+  .liyaofei_staff_layout :is(.liyaofei_event-pair,.liyaofei_split,.liyaofei_area-edit,.liyaofei_slot-editor) { grid-template-columns: minmax(0,1fr); }
+  .liyaofei_staff_layout .liyaofei_staff_side .liyaofei_staff_exit { font-size: 12px; padding-inline: 6px; }
+  .liyaofei_staff_layout .liyaofei_staff_side > strong { text-wrap: balance; }
+  .liyaofei_staff_layout .liyaofei_modelbar { display: flex; flex-wrap: wrap; }
+}
+
+.liyaofei_restore-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--liyaofei_ink); font-size: 14px; cursor: pointer; }
+.liyaofei_restore-option input { width: 18px; height: 18px; accent-color: var(--liyaofei_accent); }
+.liyaofei_manage .liyaofei_bin-note { margin: 0 0 16px; padding: 12px 14px; border-left: 2px solid var(--liyaofei_accent); background: #d9ba7a0b; }
+.liyaofei_manage .liyaofei_section-heading:has([data-tab=removed],[data-back-venues]) { flex-wrap: wrap; gap: 10px; }
+@media (max-width: 540px) {
+  .liyaofei_manage .liyaofei_section-heading:has([data-tab=removed]) .liyaofei_manage-actions { width: 100%; }
+  .liyaofei_manage .liyaofei_manage-actions:has([data-restore]) { width: 100%; justify-content: space-between; }
+}
+
+/* 李垚飞 | 24001010723 | 2026-12-15 | Codex */
+.liyaofei_patrol-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  align-items: end;
+  margin-block: 1rem;
+}
+.liyaofei_patrol-filters label, .liyaofei_patrol-reason { display: grid; gap: .4rem; min-width: 0; }
+.liyaofei_patrol-filters :is(select, input), .liyaofei_patrol-reason input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .55rem .65rem;
+  border: 1px solid #685840;
+  border-radius: 6px;
+  color: #ecdfc3;
+  background: #171614;
+  font: inherit;
+}
+.liyaofei_patrol-actions { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 1 / -1; }
+.liyaofei_patrol-reason { margin-block: .75rem .5rem; }
+.liyaofei_ops [data-patrol-pager][hidden] { display: none; }
+.liyaofei_ops [data-patrol-pager] button, .liyaofei_patrol-actions button { min-height: 44px; }
+.liyaofei_ops [data-patrol] button:disabled { cursor: default; opacity: .5; }
+@media (max-width: 540px) {
+  .liyaofei_patrol-filters { grid-template-columns: minmax(0, 1fr); }
+  .liyaofei_patrol-actions button { flex: 1 1 120px; }
+}

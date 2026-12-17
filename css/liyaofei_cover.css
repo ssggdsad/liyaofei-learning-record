@@ -1,0 +1,494 @@
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-17 | 大模型：Antigravity（Gemini 4 模型） */
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-16 | 大模型：DeepSeek V4.1 Flash */
+/* 跃动校园 V8.0「暮光校园 · 即刻上场」全屏沉浸式轮播封面 */
+html[data-cover="open"] { overflow: hidden; height: 100%; }
+html[data-cover="open"] body { overflow: hidden; }
+html[data-cover="skip"] .liyaofei_cover,
+html[data-cover="entered"] .liyaofei_cover { display: none !important; }
+
+.liyaofei_cover {
+  --liyaofei_cover-bg: #060505;
+  --liyaofei_cover-ink: #f5f0e6;
+  --liyaofei_cover-muted: #b8aea0;
+  --liyaofei_cover-gold: #d8b574;
+  --liyaofei_cover-gold-bright: #f0d6a4;
+  --liyaofei_cover-ease: cubic-bezier(.16, 1, .3, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: max(24px, env(safe-area-inset-top, 0px)) clamp(24px, 5vw, 72px) max(26px, env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  background: var(--liyaofei_cover-bg);
+  color: var(--liyaofei_cover-ink);
+  font-family: var(--liyaofei_font, "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif);
+  isolation: isolate;
+  touch-action: pinch-zoom;
+  cursor: grab;
+  opacity: 1;
+  transition: opacity 650ms var(--liyaofei_cover-ease), transform 650ms var(--liyaofei_cover-ease);
+  animation: liyaofei_cover-shell-in 700ms ease;
+}
+.liyaofei_cover.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.liyaofei_cover[hidden] { display: none !important; }
+.liyaofei_cover.is-leaving {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.025);
+}
+.liyaofei_cover *,
+.liyaofei_cover *::before,
+.liyaofei_cover *::after { box-sizing: border-box; }
+.liyaofei_cover :where(button, a) { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.liyaofei_cover a { text-decoration: none; }
+.liyaofei_cover :is(button, a):focus-visible {
+  outline: 2px solid var(--liyaofei_cover-gold-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* —— 背景三幕 —— */
+.liyaofei_cover-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.liyaofei_cover-scene {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  transform: scale(1.012);
+  transition: opacity 900ms var(--liyaofei_cover-ease), transform 900ms var(--liyaofei_cover-ease), visibility 900ms linear;
+  pointer-events: none;
+}
+.liyaofei_cover-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+  transform: none;
+}
+.liyaofei_cover-media {
+  position: absolute;
+  inset: -18px;
+  display: block;
+  overflow: hidden;
+  transform: translate3d(var(--liyaofei_cover-drag-x, 0px), var(--liyaofei_cover-drag-y, 0px), 0);
+  transition: transform 320ms var(--liyaofei_cover-ease);
+  background:
+    radial-gradient(ellipse at 62% 42%, rgba(216, 181, 116, 0.10), transparent 60%),
+    linear-gradient(145deg, #0a111c 0%, #050507 62%, #070605 100%);
+}
+.liyaofei_cover.is-dragging .liyaofei_cover-media { transition: none; }
+.liyaofei_cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transform: scale(1.055);
+  transition: opacity 700ms ease;
+  will-change: transform, opacity;
+}
+.liyaofei_cover-scene.is-loaded .liyaofei_cover-img { opacity: 1; }
+.liyaofei_cover-scene.is-active.is-loaded .liyaofei_cover-img {
+  animation: liyaofei_cover-push 7s cubic-bezier(.22, .61, .36, 1) both;
+}
+.liyaofei_cover-scene.is-active.is-loaded .liyaofei_cover-media {
+  animation: liyaofei_cover-first-in 700ms ease both;
+}
+.liyaofei_cover-scene:not(:first-child).is-active.is-loaded .liyaofei_cover-media { animation: none; }
+
+/* 光效层：第一幕建筑灯光渐亮、第二幕跑道光线扫过、第三幕球场聚光 */
+.liyaofei_cover-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.liyaofei_cover-scene[data-act="1"].is-active .liyaofei_cover-fx-lights {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 46% 40% at 52% 46%, rgba(240, 204, 132, 0.30), transparent 72%),
+    radial-gradient(ellipse 34% 30% at 30% 62%, rgba(232, 180, 96, 0.22), transparent 70%);
+  animation: liyaofei_cover-lights 1800ms ease-out both;
+}
+.liyaofei_cover-scene[data-act="2"].is-active .liyaofei_cover-fx-sweep {
+  opacity: 1;
+  background: linear-gradient(105deg, transparent 32%, rgba(240, 202, 134, 0.34) 47%, rgba(255, 232, 190, 0.12) 55%, transparent 68%);
+  transform: translateX(-62%);
+  animation: liyaofei_cover-sweep 2200ms cubic-bezier(.25, .6, .3, 1) both;
+}
+.liyaofei_cover-scene[data-act="3"].is-active .liyaofei_cover-fx-spot {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 44% 42% at 56% 52%, rgba(255, 226, 176, 0.30), transparent 68%),
+    linear-gradient(180deg, rgba(6, 9, 18, 0.42) 0%, transparent 46%);
+  animation: liyaofei_cover-spot 1600ms ease-out both;
+}
+.liyaofei_cover-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(7, 6, 5, 0.90) 0%, rgba(7, 6, 5, 0.58) 34%, rgba(7, 6, 5, 0.10) 64%, rgba(7, 6, 5, 0.28) 100%),
+    linear-gradient(180deg, rgba(7, 6, 5, 0.52) 0%, transparent 22%, transparent 58%, rgba(7, 6, 5, 0.82) 100%);
+}
+.liyaofei_cover.is-paused .liyaofei_cover-img,
+.liyaofei_cover.is-paused .liyaofei_cover-fx,
+.liyaofei_cover.is-paused .liyaofei_cover-progress-fill { animation-play-state: paused !important; }
+.liyaofei_cover.is-held :is(.liyaofei_cover-img, .liyaofei_cover-fx, .liyaofei_cover-progress-fill) { animation-play-state: paused !important; }
+
+/* —— 顶栏 —— */
+.liyaofei_cover-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+}
+.liyaofei_cover-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--liyaofei_cover-ink);
+  text-decoration: none;
+  min-height: 44px;
+}
+.liyaofei_cover-brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 214, 164, 0.62);
+  color: var(--liyaofei_cover-gold-bright);
+  background: rgba(12, 10, 8, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(240, 214, 164, 0.12);
+}
+.liyaofei_cover-brand-mark svg { width: 20px; height: 20px; }
+.liyaofei_cover-brand strong { font-size: 15px; font-weight: 600; letter-spacing: .18em; }
+.liyaofei_cover-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: rgba(245, 240, 230, 0.78);
+  transition: color 200ms ease;
+}
+.liyaofei_cover-skip:hover { color: var(--liyaofei_cover-gold-bright); }
+.liyaofei_cover-skip svg { width: 14px; height: 14px; transition: transform 200ms ease; }
+.liyaofei_cover-skip:hover svg { transform: translate(2px, -2px); }
+
+/* —— 文案与操作区 —— */
+.liyaofei_cover-main {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(100%, 640px);
+  padding-block: clamp(18px, 5vh, 56px) clamp(14px, 3vh, 30px);
+  margin-right: auto;
+}
+.liyaofei_cover-copies { display: grid; }
+.liyaofei_cover-copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 420ms ease, transform 560ms var(--liyaofei_cover-ease), visibility 420ms linear;
+  align-self: end;
+}
+.liyaofei_cover-copy.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 120ms;
+}
+.liyaofei_cover-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 clamp(12px, 2.4vh, 24px);
+  font-size: 12px;
+  letter-spacing: .24em;
+  color: var(--liyaofei_cover-gold);
+  font-variant-numeric: tabular-nums;
+}
+.liyaofei_cover-count i { font-style: normal; opacity: .5; }
+.liyaofei_cover-copy.is-active .liyaofei_cover-title {
+  animation: liyaofei_cover-title-in 650ms var(--liyaofei_cover-ease) both;
+}
+.liyaofei_cover-title {
+  margin: 0;
+  font-size: clamp(42px, 5.6vw, 86px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: .02em;
+  color: #fbf6ec;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.55);
+}
+.liyaofei_cover-en {
+  margin: 12px 0 0;
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 500;
+  letter-spacing: .42em;
+  color: var(--liyaofei_cover-gold-bright);
+  text-transform: uppercase;
+}
+.liyaofei_cover-copy.is-active .liyaofei_cover-en {
+  animation: liyaofei_cover-sub-in 500ms ease 120ms both;
+}
+.liyaofei_cover-tagline {
+  margin: clamp(14px, 2.2vh, 22px) 0 0;
+  max-width: 34em;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.8;
+  color: rgba(245, 240, 230, 0.86);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+.liyaofei_cover-copy.is-active .liyaofei_cover-tagline {
+  animation: liyaofei_cover-sub-in 500ms ease 240ms both;
+}
+.liyaofei_cover-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: clamp(22px, 4vh, 38px);
+}
+.liyaofei_cover-enter {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 1px solid rgba(240, 214, 164, 0.55);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0d6a4 0%, #d8b574 55%, #b28a45 100%);
+  color: #16110a;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.5), 0 14px 34px -14px rgba(216, 181, 116, 0.55);
+  transition: transform 200ms var(--liyaofei_cover-ease), filter 200ms ease, box-shadow 200ms ease;
+}
+.liyaofei_cover-enter svg { width: 17px; height: 17px; transition: transform 200ms ease; }
+.liyaofei_cover-enter:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.6), 0 18px 40px -14px rgba(216, 181, 116, 0.65);
+}
+.liyaofei_cover-enter:hover:not(:disabled) svg { transform: translateX(3px); }
+.liyaofei_cover-enter:active:not(:disabled) { transform: translateY(0); }
+.liyaofei_cover-enter:disabled { opacity: .7; cursor: default; }
+.liyaofei_cover-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  letter-spacing: .04em;
+  color: rgba(245, 240, 230, 0.82);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(240, 214, 164, 0.38);
+  padding-bottom: 2px;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.liyaofei_cover-direct:hover { color: var(--liyaofei_cover-gold-bright); border-color: var(--liyaofei_cover-gold-bright); }
+.liyaofei_cover-direct svg { width: 13px; height: 13px; }
+
+/* —— 进度与轮播控制 —— */
+.liyaofei_cover-foot {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(240, 214, 164, 0.16);
+}
+.liyaofei_cover-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 320px;
+}
+.liyaofei_cover-progress button {
+  position: relative;
+  flex: 1 1 44px;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.liyaofei_cover-progress-track {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.20);
+  overflow: hidden;
+}
+.liyaofei_cover-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d8b574, #f0d6a4);
+}
+.liyaofei_cover-progress button.is-active .liyaofei_cover-progress-fill {
+  width: 0;
+}
+.liyaofei_cover.is-paused .liyaofei_cover-progress-fill,
+.liyaofei_cover.is-held .liyaofei_cover-progress-fill { animation-play-state: paused !important; }
+.liyaofei_cover-progress button:not(.is-active) .liyaofei_cover-progress-fill { animation: none; width: 0; }
+.liyaofei_cover-progress button:hover .liyaofei_cover-progress-track { background: rgba(245, 240, 230, 0.34); }
+.liyaofei_cover-controls { display: flex; align-items: center; gap: 4px; }
+.liyaofei_cover-controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: rgba(245, 240, 230, 0.82);
+  border: 1px solid transparent;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.liyaofei_cover-controls button:hover { color: var(--liyaofei_cover-gold-bright); background: rgba(216, 181, 116, 0.12); border-color: rgba(240, 214, 164, 0.26); }
+.liyaofei_cover-controls svg { width: 18px; height: 18px; }
+.liyaofei_cover-controls .liyaofei_cover-play-icon { display: none; }
+.liyaofei_cover-controls [data-cover-pause][aria-pressed="true"] .liyaofei_cover-pause-icon { display: none; }
+.liyaofei_cover-controls [data-cover-pause][aria-pressed="true"] .liyaofei_cover-play-icon { display: block; }
+
+/* —— 关键帧 —— */
+@keyframes liyaofei_cover-shell-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes liyaofei_cover-first-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes liyaofei_cover-push { from { transform: scale(1.02); } to { transform: scale(1.085); } }
+@keyframes liyaofei_cover-title-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes liyaofei_cover-sub-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes liyaofei_cover-lights { from { opacity: 0; filter: brightness(.4); } to { opacity: 1; filter: brightness(1); } }
+@keyframes liyaofei_cover-sweep {
+  0% { opacity: 0; transform: translateX(-62%); }
+  22% { opacity: .9; }
+  78% { opacity: .75; }
+  100% { opacity: 0; transform: translateX(72%); }
+}
+@keyframes liyaofei_cover-spot { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes liyaofei_cover-progress { from { width: 0; } to { width: 100%; } }
+
+/* —— 手机竖屏构图 —— */
+@media (orientation: portrait) {
+  .liyaofei_cover {
+    padding: max(16px, env(safe-area-inset-top, 0px)) 20px max(18px, env(safe-area-inset-bottom, 0px));
+  }
+  .liyaofei_cover-brand strong { font-size: 14px; letter-spacing: .14em; }
+  .liyaofei_cover-vignette {
+    background:
+      linear-gradient(180deg, rgba(7, 6, 5, 0.42) 0%, rgba(7, 6, 5, 0.04) 22%, rgba(7, 6, 5, 0.12) 40%, rgba(7, 6, 5, 0.86) 64%, #080706 100%);
+  }
+  .liyaofei_cover-img { object-position: center 38%; }
+  .liyaofei_cover-main {
+    width: 100%;
+    padding-block: 30vh 12px;
+    justify-content: flex-end;
+  }
+  .liyaofei_cover-count { margin-bottom: 12px; font-size: 11px; }
+  .liyaofei_cover-title { font-size: clamp(36px, 10.6vw, 52px); letter-spacing: .04em; }
+  .liyaofei_cover-en { margin-top: 8px; font-size: 11px; letter-spacing: .32em; }
+  .liyaofei_cover-tagline { margin-top: 12px; font-size: 15px; line-height: 1.75; max-width: 24em; }
+  .liyaofei_cover-actions { margin-top: 20px; gap: 10px 18px; flex-direction: column; align-items: stretch; }
+  .liyaofei_cover-enter { min-height: 52px; width: 100%; font-size: 16px; }
+  .liyaofei_cover-direct { align-self: center; font-size: 13px; min-height: 44px; border-bottom-color: transparent; }
+  .liyaofei_cover-foot { padding-top: 6px; border-top: 0; }
+  .liyaofei_cover-progress { max-width: none; gap: 6px; }
+  .liyaofei_cover-controls { gap: 0; }
+  .liyaofei_cover-controls button { width: 44px; height: 44px; }
+  .liyaofei_cover-skip { font-size: 12px; padding-right: 0; }
+}
+@media (max-width: 360px) {
+  .liyaofei_cover { padding-inline: 16px; }
+  .liyaofei_cover-title { font-size: clamp(32px, 10.4vw, 42px); }
+  .liyaofei_cover-tagline { font-size: 14px; }
+  .liyaofei_cover-controls { gap: 0; }
+  .liyaofei_cover-foot { gap: 6px; }
+  .liyaofei_cover-progress { gap: 4px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .liyaofei_cover { padding-block: 10px 12px; }
+  .liyaofei_cover-main { padding-block: 8px; width: min(100%, 58vw); }
+  .liyaofei_cover-title { font-size: clamp(28px, 5vw, 40px); }
+  .liyaofei_cover-count { margin-bottom: 6px; }
+  .liyaofei_cover-tagline { display: none; }
+  .liyaofei_cover-actions { margin-top: 12px; }
+  .liyaofei_cover-enter { min-height: 44px; padding-inline: 22px; }
+  .liyaofei_cover-foot { padding-top: 4px; }
+  .liyaofei_cover-progress button { min-height: 44px; height: 44px; }
+}
+
+/* 减少动态效果：关闭自动轮播、镜头慢推与光效动画，保留可用界面 */
+@media (prefers-reduced-motion: reduce) {
+  .liyaofei_cover,
+  .liyaofei_cover *,
+  .liyaofei_cover *::before,
+  .liyaofei_cover *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .liyaofei_cover-scene { transform: none; opacity: 0; }
+  .liyaofei_cover-scene.is-active { opacity: 1; }
+  .liyaofei_cover-media { inset: 0; transform: none !important; transition: none !important; }
+  .liyaofei_cover-img { transform: none; opacity: 0; }
+  .liyaofei_cover-scene.is-loaded .liyaofei_cover-img { opacity: 1; }
+  .liyaofei_cover-fx { display: none; }
+  .liyaofei_cover-copy { transform: none; }
+}
+
+/* 首页低调的「重看开场」入口 */
+.liyaofei_replay-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 2px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: var(--liyaofei_muted, #b8aea0);
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed rgba(184, 174, 160, 0.42);
+  cursor: pointer;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+.liyaofei_replay-entry:hover { color: var(--liyaofei_accent-bright, #f0d6a4); border-color: var(--liyaofei_accent, #d8b574); }
+@media (max-width: 599px) {
+  .liyaofei_replay-entry { min-height: 44px; }
+}

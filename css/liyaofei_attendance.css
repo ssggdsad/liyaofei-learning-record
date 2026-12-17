@@ -1,0 +1,43 @@
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex */
+.liyaofei_dayline, .liyaofei_itinerary > p:first-child { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 14px }
+.liyaofei_dayline { margin:0 0 22px }
+.liyaofei_dayline .liyaofei_title { margin:0 }
+.liyaofei_dayline [data-unread] { color:var(--liyaofei_accent,#e9c77d); font-size:14px }
+.liyaofei_personal-overview { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr); margin-bottom:24px; border:1px solid #5a4931; border-radius:20px; overflow:hidden; background:#181511; color:#f9f2e4 }
+.liyaofei_personal-overview > section { padding:clamp(20px,3vw,38px); min-width:0; overflow-wrap:anywhere }
+.liyaofei_itinerary { isolation:isolate; position:relative; overflow:hidden; background:linear-gradient(105deg,#211c14,#332919) }
+.liyaofei_itinerary::before { content:""; z-index:-1; position:absolute; right:-124px; bottom:-135px; width:300px; height:420px; border-radius:160px; border:1px solid #efd49638; transform:rotate(32deg); box-shadow:0 0 0 18px #312719,0 0 0 19px #efd49630,0 0 0 36px #312719,0 0 0 37px #efd49630,0 0 0 54px #312719,0 0 0 55px #efd49630 }
+.liyaofei_itinerary>p:first-child { font-size:14px; margin:0; color:#f0d197 }
+.liyaofei_itinerary>h2 { font-size:clamp(24px,2.5vw,36px); line-height:1.26; margin:24px 0 8px; text-wrap:balance }
+.liyaofei_when { font-size:16px; line-height:1.6; font-variant-numeric:tabular-nums }
+.liyaofei_personal-overview .liyaofei_note { font-size:14px; line-height:1.6; color:#c9bca9; margin:7px 0 0 }
+.liyaofei_itinerary .liyaofei_actions { display:flex; gap:12px 22px; margin:24px 0 0; align-items:center; flex-wrap:wrap }
+.liyaofei_attendance h2 { margin:0; font-size:18px; line-height:1.4 }
+.liyaofei_attendance p { margin:0; line-height:1.5; font-size:14px }
+.liyaofei_attendance .liyaofei_rate { font-weight:700; color:#eac989; font-size:clamp(25px,2.6vw,36px); margin:9px 0 2px }
+.liyaofei_attendance dl { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0 0; padding:14px 0 0; border-top:1px solid #493d30; gap:6px }
+.liyaofei_attendance dt { font-size:13px; color:#d3c6b2 }
+.liyaofei_attendance dd { font-weight:650; font-size:19px; margin:2px 0 0 }
+.liyaofei_summary-heading, .liyaofei_week-progress > p:first-child { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px }
+.liyaofei_summary-heading h2 { margin:0; font-size:18px; line-height:1.4 }
+.liyaofei_sport-summary p { font-size:14px; line-height:1.6; margin:9px 0 0 }
+.liyaofei_sport-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0 8px }
+.liyaofei_sport-metrics dt { color:#d3c6b2; font-size:14px }
+.liyaofei_sport-metrics dd { color:#eac989; font-size:32px; font-weight:700; line-height:1.3; margin:4px 0 0; font-variant-numeric:tabular-nums }
+.liyaofei_sport-metrics small { font-size:14px; font-weight:400; margin-left:6px }
+.liyaofei_week-progress { border-top:1px solid #493d30; margin-top:16px; padding-top:12px }
+.liyaofei_week-progress > p:first-child { margin:0 }
+.liyaofei_week-progress progress { display:block; width:100%; height:8px; margin-top:12px; accent-color:#eac989; border:0; border-radius:8px; overflow:hidden; background:#493d30 }
+.liyaofei_week-progress progress::-webkit-progress-bar { background:#493d30 }
+.liyaofei_week-progress progress::-webkit-progress-value { background:#eac989 }
+.liyaofei_summary-empty { padding:12px 0 8px }
+.liyaofei_personal-overview > .liyaofei_attendance { grid-column:1/-1; border-top:1px solid #493d30 }
+.liyaofei_personal-overview .liyaofei_text-link { min-height:44px; display:inline-flex; align-items:center; gap:6px }
+@media(max-width:740px){
+  .liyaofei_personal-overview { grid-template-columns:minmax(0,1fr); margin-bottom:16px; border-radius:16px }
+  .liyaofei_dayline { margin-bottom:15px }
+  .liyaofei_dayline .liyaofei_title { font-size:26px }
+  .liyaofei_itinerary>h2 { margin-top:16px }
+  .liyaofei_itinerary .liyaofei_actions { margin-top:18px }
+  .liyaofei_attendance .liyaofei_rate { margin-top:4px }
+}

@@ -1,0 +1,15 @@
+{
+  "recommendedActivityIds": [
+    "morning-run",
+    "sunset-basketball",
+    "strength-basics",
+    "weekend-badminton"
+  ],
+  "featuredVenueIds": [
+    "track",
+    "basketball-court",
+    "badminton-hall",
+    "fitness-center"
+  ],
+  "announcement": "给课余留一点运动时间。本站活动、场馆容量与运动记录均为本地演示数据；个人操作仅保存在当前浏览器，不代表真实报名或校方预约。"
+}

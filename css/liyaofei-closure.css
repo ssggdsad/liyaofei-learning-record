@@ -1,0 +1,34 @@
+/* 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex */
+.liyaofei_unified dialog.liyaofei_closure {
+  box-sizing: border-box;
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 4vw, 26px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.liyaofei_closure [hidden] { display: none !important; }
+.liyaofei_closure form { display: grid; gap: 12px; min-width: 0; }
+.liyaofei_closure form > *, .liyaofei_closure [data-options] { min-width: 0; }
+.liyaofei_closure form :is(h2,p,fieldset,ul,label) { margin: 0; }
+.liyaofei_closure form p { font-size: 14px; color: #e1d8c7; white-space: pre-line; }
+.liyaofei_closure strong { color: var(--liyaofei_accent, #e3c78f); }
+.liyaofei_closure fieldset { padding: 8px 12px; border: 1px solid #645337; border-radius: 12px; min-width: 0; }
+.liyaofei_closure fieldset label { display: flex; gap: 10px; font-size: 15px; min-height: 44px; align-items: center; cursor: pointer; }
+.liyaofei_closure fieldset input[type=radio] { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--liyaofei_accent, #e3c78f); }
+.liyaofei_closure form [data-events] { padding: 0 0 12px 20px; }
+.liyaofei_closure [data-events] a { text-decoration: underline; text-underline-offset: 3px; color: #efdaac; }
+.liyaofei_closure form [data-effect] { margin-block: 10px 14px; }
+.liyaofei_closure form textarea { width: 100%; min-height: 80px; resize: vertical; font-size: 16px; padding: 10px; }
+.liyaofei_closure form [data-error] { color: #ffb4a4; }
+.liyaofei_closure :is([data-error],[data-events]):empty { display: none; }
+.liyaofei_closure-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.liyaofei_closure-actions button.liyaofei_button { min-height: 44px; max-width: 100%; white-space: normal; }
+@media (max-width: 430px) {
+  .liyaofei_closure-actions button.liyaofei_button { flex: 1 1 105px; }
+  .liyaofei_closure-actions button[data-close-submit] { flex-basis: 100%; }
+}

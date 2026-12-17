@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex -->
+<!-- 李垚飞 · 24001010723 · 2026-12-06 -->
+<!-- 李垚飞 · 24001010723 · 2026-12-05 修改 -->
+<html lang="zh-CN" class="liyaofei_unified">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <title>管理员登录 · 跃动校园</title>
+    <script src="js/liyaofei_site.js"></script>
+  <link rel="icon" href="images/track.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/liyaofei.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/unified.css">
+  <link rel="stylesheet" href="css/liyaofei-admin-login.css">
+  <script type="module" src="js/pages/admin-login.js"></script>
+  <link rel="stylesheet" href="css/liyaofei_ai.css" />
+  <link rel="stylesheet" href="css/liyaofei-areas.css" />
+  <link rel="stylesheet" href="css/liyaofei_v8.css" />
+</head>
+<body class="liyaofei_staff-page">
+  <a class="liyaofei_skip" href="#liyaofei_content">跳到主要内容</a>
+  <header class="liyaofei_staff-bar"><div class="liyaofei_staff-bar-inner">
+    <a class="liyaofei_staff-brand" href="index.html"><span class="liyaofei_brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M31 12.5H14a7.5 7.5 0 1 0 0 15h3a8.5 8.5 0 0 0 8.5-8.5M30.5 17H14a3 3 0 0 0 0 6h3a4 4 0 0 0 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><strong>跃动校园</strong></a>
+    <span class="liyaofei_staff-divider" aria-hidden="true"></span><span>管理控制台</span>
+    <a class="liyaofei_staff-home" href="index.html">返回首页</a>
+  </div></header>
+  <main id="liyaofei_content" class="liyaofei_staff-main" tabindex="-1">
+    <div class="liyaofei_auth-shell liyaofei_staff-shell">
+      <aside class="liyaofei_auth-visual" aria-hidden="true">
+        <img src="images/liyaofei_render_badminton.webp" alt="">
+        <span class="liyaofei_auth-badge">ADMIN CONSOLE · PRIVILEGED</span>
+        <span class="liyaofei_elogo-hero liyaofei_elogo-auth" data-electric-logo="hero" title="点击触发香槟金电弧脉冲"><svg viewBox="0 0 40 40" fill="none"><path d="M31 12.5H14a7.5 7.5 0 1 0 0 15h3a8.5 8.5 0 0 0 8.5-8.5M30.5 17H14a3 3 0 0 0 0 6h3a4 4 0 0 0 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <div class="liyaofei_auth-manifesto">
+          <h2>场馆运营、区域排期<br><span class="liyaofei_rb-shiny">与 3D 资产中枢。</span></h2>
+          <p>仅限课程管理员进入，独立鉴权通道与学生端会话完全隔离。</p>
+        </div>
+      </aside>
+      <section class="liyaofei_auth-pane liyaofei_staff-panel" aria-labelledby="liyaofei_staff-title">
+        <p class="liyaofei_eyebrow">STAFF AUTHENTICATION</p>
+        <h1 id="liyaofei_staff-title">管理员登录</h1>
+        <p id="liyaofei_staff-status" class="liyaofei_staff-status" role="status">正在连接登录服务…</p>
+        <noscript>请启用 JavaScript 后使用管理员登录。</noscript>
+        <form id="liyaofei_account-form" method="post" action="/api/auth/admin-login" hidden>
+          <label class="liyaofei_field" for="liyaofei_staff-name">管理员账号</label>
+          <input class="liyaofei_input" id="liyaofei_staff-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" required>
+          <label class="liyaofei_field" for="liyaofei_staff-password">密码</label>
+          <input class="liyaofei_input" id="liyaofei_staff-password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="48" required>
+          <p id="liyaofei_staff-error" role="alert"></p>
+          <button class="liyaofei_button liyaofei_staff-submit" type="submit">登录管理后台</button>
+        </form>
+        <button type="button" id="liyaofei_staff-retry" class="liyaofei_button liyaofei_button-secondary" hidden>重新连接</button>
+        <p class="liyaofei_staff-switch">学生账号？<a href="login.html">前往学生登录</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="liyaofei_footer"><a href="/liyaofei_prompt.md">提示词记录</a></footer>
+</body>
+</html>

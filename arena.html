@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- 姓名：李垚飞 | 学号：24001010723 | 时间：2026-12-15 | 大模型：Codex -->
+<!-- 李垚飞 | 24001010723 | 2026-12-13 | Codex -->
+<!-- 李垚飞 · 24001010723 · 2026-12-06 -->
+<!-- 李垚飞 · 24001010723 · 2026-12-05 修改 -->
+<html lang="zh-CN" class="liyaofei_unified">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080a0f">
+  <title>场内导览 · 跃动校园 | 24001010723 李垚飞</title>
+    <script src="js/liyaofei_site.js"></script>
+  <link rel="icon" href="images/track.svg" type="image/svg+xml"><link rel="stylesheet" href="css/liyaofei.css"><link rel="stylesheet" href="css/unified.css"><link rel="stylesheet" href="css/liyaofei_arena.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="js/pages/liyaofei_arena.js"></script>
+<link rel="stylesheet" href="css/liyaofei_ai.css" />
+  <link rel="stylesheet" href="css/liyaofei-areas.css" />
+  <link rel="stylesheet" href="css/liyaofei_v8.css" />
+</head>
+<body class="liyaofei_arena_body">
+  <a class="liyaofei_skip" href="#liyaofei_arena_main">跳到主要内容</a>
+  <header class="liyaofei_arena_nav"><div><a class="liyaofei_arena_brand" href="index.html">跃动校园</a><nav aria-label="场馆导航"><a data-campus href="index.html">返回校园总览</a><a href="venues.html">场馆列表</a><a href="space.html">个人空间</a></nav></div></header>
+  <main class="liyaofei_arena_main" id="liyaofei_arena_main">
+    <div class="liyaofei_arena_head"><div><p class="liyaofei_arena_kicker">场内导览</p><h1 data-venue-title>校园运动场馆</h1><p data-location></p></div><label>切换场馆<select data-venue-select aria-label="切换场馆"></select></label></div>
+    <noscript><p>启用 JavaScript 可浏览模型和时段。<a href="venues.html">打开场馆列表</a></p></noscript>
+    <div class="liyaofei_arena_layout">
+      <section class="liyaofei_arena_viewer" aria-label="场馆与设施">
+        <div class="liyaofei_arena_tools">
+          <div class="liyaofei_arena_tabs" role="group" aria-label="场馆视角"><button data-view="overhead" aria-pressed="true">俯视模型</button><button data-view="walk" aria-pressed="false">第一人称</button></div>
+          <div class="liyaofei_arena_lighting" data-arena-lighting role="group" aria-label="场馆光影与调光">
+            <div class="liyaofei_arena_atmo"><button type="button" data-arena-atmo="night" aria-pressed="true">暗夜展馆</button><button type="button" data-arena-atmo="dusk" aria-pressed="false">落日流金</button></div>
+            <button type="button" class="liyaofei_light_switch" data-light-toggle aria-pressed="true">灯光 · 开</button>
+            <label class="liyaofei_light_dimmer" aria-label="灯光亮度"><input type="range" min="0" max="100" step="1" value="55" data-light-range aria-label="场馆灯光亮度"><output data-light-pct>55%</output></label>
+          </div>
+          <label class="liyaofei_quality">画质<select data-render-quality aria-label="3D 画质"><option value="auto">自动</option><option value="smooth">流畅</option><option value="balanced">均衡</option><option value="high">高清</option></select></label>
+          <span data-model-label>课程示意场景</span>
+        </div>
+        <div class="liyaofei_arena_stage" data-stage data-renderer="loading" data-view-mode="overhead">
+          <canvas tabindex="0" aria-label="交互场馆。拖动转向，方向键或 WASD 移动。"></canvas><div class="liyaofei_arena_markers" data-markers></div>
+          <template data-arcade-surface><canvas data-arcade-stage class="liyaofei_arcade_stage" aria-hidden="true"></canvas></template>
+          <div class="liyaofei_arena_fallback" data-flat><strong>场馆平面导览</strong><p>区域、设施和预约入口见下方列表。</p></div>
+          <div class="liyaofei_arena_hud" data-hud hidden><span data-hud-game></span><strong><output data-score>0</output> 分</strong><span><output data-time>0</output> 秒</span></div>
+        </div>
+        <div class="liyaofei_arena_walkbar" data-walkbar><span data-camera-help>横拖旋转，竖滑页面。</span><div role="group" aria-label="镜头控制"><button data-move="left" aria-label="向左">←</button><button data-move="forward" aria-label="向前或放大">↑</button><button data-move="back" aria-label="向后或缩小">↓</button><button data-move="right" aria-label="向右">→</button></div></div>
+        <p class="liyaofei_arena_notice" data-model-note role="status">正在读取场馆模型…</p>
+        <section class="liyaofei_arena_game" data-game-panel hidden aria-labelledby="liyaofei_game_title">
+          <div class="liyaofei_arena_game_head"><div><p class="liyaofei_arena_kicker">虚拟运动挑战</p><h2 id="liyaofei_game_title" data-game-title></h2></div><button class="liyaofei_arena_primary" data-start-game>开始挑战</button></div>
+          <p data-game-instructions></p><p data-game-note>成绩可保存到个人空间的游戏记录。</p>
+          <label class="liyaofei_arcade_players" data-two-player-label hidden><input type="checkbox" data-two-player> 双人同屏 <small>第二位玩家使用 P2 触控键或方向键和 Enter</small></label>
+          <div data-live-game hidden><strong class="liyaofei_arena_cue" data-cue aria-live="polite"></strong><div class="liyaofei_arena_meter" data-meter hidden aria-label="绿色区间为合适时机"><i data-needle></i></div><div class="liyaofei_arena_inputs" data-inputs></div><div class="liyaofei_arena_actions"><button type="button" data-pause-game>暂停</button><button data-end-game>结束本轮</button><button data-exit-game>退出挑战</button></div></div>
+          <div data-results hidden><p class="liyaofei_arena_result" data-result role="status"></p><label class="liyaofei_arena_optin"><input type="checkbox" data-public> 公开本轮昵称和成绩，参加排行榜</label><div class="liyaofei_arena_actions"><button class="liyaofei_arena_primary" data-save-score>保存成绩</button><button data-retry-game>重新尝试</button><button data-exit-game>退出挑战</button></div><p data-save-status role="status"></p><a data-login hidden>登录后保存</a><a href="space.html#games">查看游戏成绩与排行榜 →</a></div>
+        </section>
+        <section class="liyaofei_arena_facilities" data-facilities-panel hidden><h2>场内设施</h2><div class="liyaofei_arena_actions" data-facilities></div><p data-facility-info aria-live="polite">选择一处设施查看介绍。</p><button data-demo hidden>播放使用示意</button></section>
+      </section>
+      <section class="liyaofei_arena_booking" aria-labelledby="liyaofei_area_title"><div class="liyaofei_arena_booking_head"><h2 id="liyaofei_area_title">区域与时段</h2><button data-refresh>刷新名额</button></div>
+        <div class="liyaofei_arena_filters"><label>预约日期<input data-date type="date"></label><label>预约时段<select data-slot aria-label="预约时段"></select></label></div>
+        <p data-data-status role="status">正在读取区域时段…</p><div class="liyaofei_arena_areas" data-areas aria-label="可选区域"></div>
+        <div class="liyaofei_arena_detail" data-area-detail aria-live="polite"></div>
+        <a class="liyaofei_arena_primary" data-book hidden>核对区域预约 →</a>
+        <p class="liyaofei_arena_links"><a data-venue-detail href="venues.html">场馆详情与预约 →</a><a href="venues.html">查找其他场馆 →</a></p>
+      </section>
+    </div>
+  </main><footer class="liyaofei_footer liyaofei_arena_footer">跃动校园 · 课程项目 <span>24001010723 李垚飞</span>　<a href="/liyaofei_prompt.md">提示词记录</a></footer>
+<script type="module" src="js/liyaofei_copilot.js"></script>
+</body></html>

@@ -1,0 +1,226 @@
+/* 李垚飞 · 24001010723 · 2026-12-06 · v3.0 竞赛旗舰版 · React Bits 精选高奢动效样式层 */
+
+/* 1. Ghost Fibers（WebGL2 暗金幽光纤维全站氛围层，位于 html 底色之上、页面正文之下，零层叠上下文陷阱） */
+.liyaofei_ghost-fibers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 420ms ease;
+}
+.liyaofei_ghost-fibers.liyaofei_ghost-local {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: 0.82;
+}
+
+/* 2. Electric Logo（品牌徽标与分屏展示电弧容器） */
+.liyaofei_elogo-host {
+  position: relative;
+  overflow: visible !important;
+}
+.liyaofei_elogo-canvas {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  pointer-events: none;
+  z-index: 3;
+}
+.liyaofei_elogo-hero {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1px solid var(--liyaofei_line-strong, rgba(224, 198, 150, 0.34));
+  background: radial-gradient(circle at 50% 45%, rgba(216, 181, 116, 0.16), rgba(14, 12, 10, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.18), 0 16px 36px -12px rgba(216, 181, 116, 0.28);
+  color: var(--liyaofei_accent-bright, #f0d6a4);
+  cursor: pointer;
+}
+.liyaofei_elogo-hero svg { width: 32px; height: 32px; opacity: 0.34; }
+.liyaofei_elogo-auth {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  margin: auto 0;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.24), 0 24px 54px -14px rgba(216, 181, 116, 0.38);
+}
+.liyaofei_elogo-auth svg { width: 46px; height: 46px; opacity: 0.36; }
+
+/* 3. Click Spark 全局星火层 */
+.liyaofei_spark-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 220;
+}
+
+/* 4. Text Animations: Blur Text + Shiny Text */
+.liyaofei_rb-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(10px);
+  animation: liyaofei_rb_blur 640ms cubic-bezier(.16, 1, .3, 1) var(--rb-d, 0ms) forwards;
+}
+.liyaofei_rb-blur-block {
+  animation: liyaofei_rb_blur 680ms cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes liyaofei_rb_blur {
+  from { opacity: 0; filter: blur(8px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.liyaofei_rb-shiny {
+  background: linear-gradient(
+    112deg,
+    var(--liyaofei_accent, #d8b574) 18%,
+    #fff7e6 42%,
+    var(--liyaofei_accent-bright, #f0d6a4) 52%,
+    var(--liyaofei_accent, #d8b574) 76%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: liyaofei_rb_shine 5.2s linear infinite;
+}
+@keyframes liyaofei_rb_shine {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* 5. Micro-interactions: Magnet Spring Pull */
+.liyaofei_rb-magnet-on {
+  transform: translate3d(var(--rb-mag-x, 0px), var(--rb-mag-y, 0px), 0) !important;
+  transition: transform 120ms cubic-bezier(.2, .8, .2, 1) !important;
+}
+
+/* 6. Animations: 45° Glare Hover Specular Sweep */
+.liyaofei_unified .liyaofei_venue-card > a::before,
+.liyaofei_unified .liyaofei_auth-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(118deg, transparent 36%, rgba(255, 245, 224, 0.14) 50%, transparent 64%);
+  background-size: 260% 260%;
+  background-position: -120% 0;
+  transition: background-position 680ms cubic-bezier(.16, 1, .3, 1);
+}
+.liyaofei_unified .liyaofei_venue-card:hover > a::before,
+.liyaofei_unified .liyaofei_auth-shell:hover .liyaofei_auth-visual::before {
+  background-position: 135% 0;
+}
+
+/* 7. Dual-layer Spotlight Border Glow（1px 边框光标追踪高光 + 内部泛光） */
+.liyaofei_unified .liyaofei_card::before,
+.liyaofei_unified .liyaofei_sp_panel::before,
+.liyaofei_unified .liyaofei_event-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--liyaofei_mx, 50%) var(--liyaofei_my, 0%), rgba(244, 218, 168, 0.72), transparent 64%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 260ms ease;
+}
+.liyaofei_unified .liyaofei_auth-pane .liyaofei_form-card::before { display: none; }
+.liyaofei_unified .liyaofei_card[data-liyaofei-lit="1"]::before,
+.liyaofei_unified .liyaofei_sp_panel[data-liyaofei-lit="1"]::before,
+.liyaofei_unified .liyaofei_event-panel[data-liyaofei-lit="1"]::before {
+  opacity: 1;
+}
+
+/* 8. Floating Dock（全屏 3D 底部磁吸放大悬浮坞） */
+.liyaofei_dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(224, 198, 150, 0.28);
+  background: rgba(14, 12, 10, 0.94);
+  backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.16), 0 22px 54px rgba(0, 0, 0, 0.78);
+}
+.liyaofei_dock-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(224, 198, 150, 0.22);
+  margin-inline: 3px;
+}
+.liyaofei_dock-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(224, 198, 150, 0.14);
+  background: rgba(26, 22, 18, 0.84);
+  color: var(--liyaofei_ink, #f5f0e6);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(var(--dock-lift, 0px)) scale(var(--dock-scale, 1));
+  transform-origin: center bottom;
+  transition: transform 150ms cubic-bezier(.22, .65, .3, 1), border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+.liyaofei_dock-btn svg { width: 15px; height: 15px; flex: none; }
+.liyaofei_dock-btn:hover {
+  border-color: var(--liyaofei_accent, #d8b574);
+  color: var(--liyaofei_accent-bright, #f0d6a4);
+  background: rgba(216, 181, 116, 0.16);
+}
+.liyaofei_dock-btn[aria-pressed="true"],
+.liyaofei_dock-btn.liyaofei_dock-active {
+  background: linear-gradient(135deg, var(--liyaofei_accent-bright, #f0d6a4), var(--liyaofei_accent, #d8b574));
+  color: var(--liyaofei_accent-ink, #16110a);
+  border-color: rgba(255, 240, 210, 0.55);
+  font-weight: 700;
+}
+.liyaofei_dock-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(224, 198, 150, 0.28);
+  background: rgba(12, 10, 9, 0.96);
+  color: var(--liyaofei_accent-bright, #f0d6a4);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.liyaofei_dock-btn[data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .liyaofei_rb-char, .liyaofei_rb-blur-block { opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important; }
+  .liyaofei_rb-shiny { animation: none !important; }
+  .liyaofei_spark-layer { display: none !important; }
+}
